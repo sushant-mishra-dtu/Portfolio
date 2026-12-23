@@ -1,6 +1,6 @@
 # Sushant Mishra: portfolio
 
-A single-page portfolio for an electrical engineering student building hardware accelerators and edge-AI systems. One typeface, one graphite surface, and colour only where it means something: the skills map.
+A single-page portfolio for an electrical engineering student building hardware accelerators and edge-AI systems. It shares its colours and type with [NoSlack Labs](https://noslacklabs.com): a graphite panel, pale legends and one signal yellow. Other hues appear only in the skills map.
 
 **Live:** [sushant-mishra-dtu.github.io/Portfolio](https://sushant-mishra-dtu.github.io/Portfolio/)
 
@@ -20,7 +20,7 @@ The map is drawn from the nested list `#skillTree` in `index.html`, so there is 
 The keys match the `data-project` values on the filter buttons just above the list. Each top-level branch takes its colour from `data-hue`.
 
 ## Stack
-Semantic HTML, vanilla CSS and vanilla JavaScript. No build step and no runtime dependencies. Type is [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans).
+Semantic HTML, vanilla CSS and vanilla JavaScript. No build step and no runtime dependencies. Type is [Archivo](https://fonts.google.com/specimen/Archivo), with [Chivo Mono](https://fonts.google.com/specimen/Chivo+Mono) for labels, dates and facts.
 
 ## Files
 - `index.html`: structure and content
