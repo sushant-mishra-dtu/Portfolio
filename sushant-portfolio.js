@@ -47,12 +47,98 @@
             }).catch(function () {});
         }
 
-        var nemo = document.getElementById('nemoMetric');
-        if (nemo) {
+        var nemo = document.querySelectorAll('[data-nemo]');
+        if (nemo.length) {
             get('search/issues?q=author:' + USER + '+type:pr+is:merged+repo:NVIDIA-NeMo/labs-OO-Agents').then(function (r) {
-                if (r.total_count) nemo.textContent = r.total_count + ' merged pull requests';
+                if (r.total_count) nemo.forEach(function (n) { n.textContent = r.total_count; });
             }).catch(function () {});
         }
+    })();
+
+    /* ---------- Section tracker (wide screens) ---------- */
+    // Marks the last section to have passed the top third of the window, or the last one at the
+    // page's end. (Chromium can do the marking in CSS with :target-current, but aria-current and
+    // the other browsers need a script anyway, so there is just this one.)
+    (function tracker() {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.tracker a'));
+        if (!links.length) return;
+        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        var queued = false;
+
+        function track() {
+            queued = false;
+            var end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2, at = 0;
+            sections.forEach(function (s, i) { if (end || s.getBoundingClientRect().top <= innerHeight / 3) at = i; });
+            links.forEach(function (a, i) {
+                if (i === at) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+            });
+        }
+        function queue() { if (!queued) { queued = true; requestAnimationFrame(track); } }
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', queue);
+        track();
+    })();
+
+    /* ---------- Drawing beside the project list (wide screens) ---------- */
+    // Shows the project being pointed at, focused or opened. It copies the drawing inside
+    // the row, so assistive tech is only given the one in the row.
+    (function preview() {
+        var section = document.getElementById('projects');
+        var rows = section ? section.querySelectorAll('.project') : [];
+        if (!rows.length) return;
+
+        var panel = document.createElement('div');
+        panel.className = 'preview';
+        panel.setAttribute('aria-hidden', 'true');
+        section.appendChild(panel);
+
+        function part(cls, text) {
+            var e = document.createElement('div');
+            e.className = cls;
+            if (text) e.textContent = text;
+            return e;
+        }
+        function said(row, selector) {
+            var e = row.querySelector(selector);
+            return e ? e.textContent.trim() : '';
+        }
+
+        var shown = null, wait = 0;
+        function show(row) {
+            clearTimeout(wait);
+            if (row === shown) return;
+            if (shown) shown.classList.remove('shown');
+            shown = row;
+            row.classList.add('shown');
+
+            var figure = part('preview-figure'), drawing = row.querySelector('.p-figure > *');
+            if (drawing) {
+                var copy = drawing.cloneNode(true), title = copy.querySelector('title');
+                if (title) title.remove();              // its id is already on the page
+                copy.removeAttribute('role');
+                copy.removeAttribute('aria-labelledby');
+                if (copy.alt) copy.alt = '';
+                figure.appendChild(copy);
+            } else {
+                figure.appendChild(part('lead', said(row, '.p-line')));
+            }
+            panel.replaceChildren(part('preview-title', said(row, '.p-title')), figure, part('stack', said(row, '.stack') || said(row, '.p-fact')));
+        }
+
+        function rowOf(e) { return e.target.closest('.project'); }
+        section.addEventListener('pointerover', function (e) {
+            var row = rowOf(e);
+            clearTimeout(wait);                         // crossing a row on the way elsewhere doesn't count
+            if (row) wait = setTimeout(show, 80, row);
+        });
+        section.addEventListener('focusin', function (e) { if (rowOf(e)) show(rowOf(e)); });
+        section.addEventListener('toggle', function (e) {
+            if (e.target.open && e.target.matches('.project')) show(e.target);
+        }, true);
+
+        show(rows[0]);
+        document.documentElement.classList.add('has-preview');
     })();
 
     /* ---------- Contact form ---------- */
