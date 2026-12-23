@@ -12,7 +12,7 @@
     var read = document.getElementById('skillRead');
     if (!tree || !holder) return;
 
-    var FONT = '"Instrument Sans", ui-sans-serif, system-ui, sans-serif';
+    var FONT = getComputedStyle(holder).fontFamily;
     var DIE = 34;                                     // half the die's side
     var RING = [0, 64, 202, 338];                     // radius of each level's nodes
     var KIND = ['root', 'top', 'sub', 'leaf'];
@@ -219,7 +219,7 @@
 
     // Label widths decide where traces start, so wait for the typeface, but not for long.
     Promise.race([
-        document.fonts ? Promise.all(Object.keys(TYPE).map(function (k) { return document.fonts.load(TYPE[k] + '"Instrument Sans"'); })) : 0,
+        document.fonts ? Promise.all(Object.keys(TYPE).map(function (k) { return document.fonts.load(TYPE[k] + FONT.split(',')[0]); })) : 0,
         new Promise(function (done) { setTimeout(done, 2500); })
     ]).then(draw, draw);
 })();
