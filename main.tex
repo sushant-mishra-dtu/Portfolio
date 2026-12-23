@@ -5,11 +5,14 @@
 \usepackage{titlesec}
 \usepackage{geometry}
 \usepackage{enumitem}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 
 % Set margins
-\geometry{left=0.5in, top=0.5in, right=0.5in, bottom=0.5in}
+\geometry{left=0.5in, top=0.4in, right=0.5in, bottom=0.4in}
+
+% Tighter bullet lists, so the CV stays on one page
+\setlist[itemize,2]{topsep=3pt, itemsep=2pt, parsep=0pt}
 
 % Formatting for section headers
 \titleformat{\section}{
@@ -39,6 +42,10 @@
 }
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% The published one-page PDF leaves out two projects. Use \fullprojectstrue to include them.
+\newif\iffullprojects
+\fullprojectsfalse
 
 %-------------------------------------------
 %%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -72,6 +79,13 @@
 \section{Experience}
   \begin{itemize}[leftmargin=0.15in, label={}]
     \resumeSubheading
+      {NVIDIA NeMo (labs-OO-Agents)}{Open Source}
+      {Open-Source Contributor}{Sep 2026 -- Present}
+      \begin{itemize}[leftmargin=0.15in, label={\small$\bullet$}]
+        \resumeItem{Landed \href{https://github.com/NVIDIA-NeMo/labs-OO-Agents/pulls?q=is\%3Apr+is\%3Amerged+author\%3Asushant-mishra-dtu}{14 merged pull requests} in NVIDIA's object-oriented agent framework, from memory and runtime to MCP and CI.}
+        \resumeItem{Fixed a storage connection left open after a failed commit, swallowed task cancellation, a crash on a malformed MCP token cache and non-UTF-8 trajectory JSON, each with a regression test.}
+      \end{itemize}
+    \resumeSubheading
       {Houston International Foods Pvt. Ltd.}{Mumbai, Maharashtra}
       {Full-Stack Web Developer Intern}{Jun 2025 -- Jul 2025}
       \begin{itemize}[leftmargin=0.15in, label={\small$\bullet$}]
@@ -92,6 +106,7 @@
             \resumeItem{Established a high-speed (921600 baud) UART communication pipeline between the ESP32 sensor host and the FPGA processing core.}
           \end{itemize}
       \vspace{-2pt}
+      \iffullprojects
       \resumeProjectHeading
           {\textbf{Real-Time Conversational AI Commentator} $|$ \emph{Python}}{}
           \begin{itemize}[leftmargin=0.15in, label={\small$\bullet$}]
@@ -104,6 +119,7 @@
             \resumeItem{No-code app that takes a CSV through cleaning, training, tuning and live prediction, with up to 10 algorithms per task and SHAP explanations.}
           \end{itemize}
       \vspace{-2pt}
+      \fi
       \resumeProjectHeading
           {\textbf{Advanced Driver Assistance Systems (ADAS)} $|$ \emph{Python, OpenCV, PyTorch, C++, Sensors}}{}
           \begin{itemize}[leftmargin=0.15in, label={\small$\bullet$}]
