@@ -1,37 +1,34 @@
-# Sushant Mishra — Portfolio ("The Silicon Dossier")
+# Sushant Mishra: portfolio
 
-A single-page portfolio for an electrical engineering student building hardware accelerators and edge-AI systems. Designed as a declassified engineering dossier: OLED-black canvas, molten-copper accent, viewport-filling display type, and scroll-driven storytelling that runs from raw silicon to accelerated intelligence.
+A single-page portfolio for an electrical engineering student building hardware accelerators and edge-AI systems. One typeface, one graphite surface, and colour only where it means something: the skills map.
 
-## 🌐 Live
-**[https://sushant-mishra-dtu.github.io/Portfolio/](https://sushant-mishra-dtu.github.io/Portfolio/)**
+**Live:** [sushant-mishra-dtu.github.io/Portfolio](https://sushant-mishra-dtu.github.io/Portfolio/)
 
-## ✨ Highlights
-- **Boot-sequence preloader** and a mask-reveal hero with an animated `57.17µs` inference-latency counter.
-- **Subject Profile** with a mono spec sheet, a **live GitHub signal** (repos, followers, stars, last push, top languages via the public API), and a commendations record.
-- **Pinned word-by-word manifesto**, a **twelve-card project cascade** across four counter-drifting rows, and an SVG line-draw **timeline**.
-- Projects with no photograph get a **hand-drawn inline SVG schematic** of their actual architecture (VRF bank placement, InEKF navigation pipeline, LSTM-autoencoder telemetry pipeline, evidence fusion, audio mux, ML pipeline, gated roadmap, upstream PR ledger, dual-microservice topology) rather than a stock placeholder.
-- Corner **status flags** on cards that need them: build state (`PLANNING PHASE`) and live deployments (`LIVE`).
-- **Live IST clock** (`GHAZIABAD, IN`) and an oscilloscope waveform as ambient live data.
-- **Floating pill nav** with a fullscreen menu overlay (hamburger morphs to X).
-- **Web3Forms** contact pipeline with client-side validation, disposable-email + Cloudflare MX checks, a submission cooldown, and hCaptcha.
-- Full **`prefers-reduced-motion`** support, semantic landmarks, skip-link, visible focus states, and descriptive alt text.
+## What's on the page
+- **Hero** with a line-drawn wafer that lifts the die under the pointer, built on the [Hairline](https://lucasmarkes.com/lab/hairline) kernel.
+- **Work:** projects as a plain list, with the smaller ones folded behind a last row. Each opens to a short write-up, most with an inline SVG schematic of the actual architecture.
+- **Skills:** a radial map fanned out from a die like board traces. Pick a project to light up the skills it used, or point at a skill to see which projects used it. Narrow screens get the same data as a list.
+- **Contact:** a Web3Forms pipeline with client-side validation, disposable-email and MX checks, a submission cooldown and hCaptcha.
 
-## 🛠️ Stack
-- **Structure:** Semantic HTML5
-- **Styling:** Vanilla CSS (custom properties, Grid/Flexbox) — no build step
-- **Interactivity:** Vanilla JavaScript
-- **Animation:** [GSAP 3.12 + ScrollTrigger](https://gsap.com/) (via cdnjs)
-- **Type:** Anton (display), Geist (body), Geist Mono (annotations)
-- **Form:** [Web3Forms](https://web3forms.com/) + hCaptcha
+## Editing the skills map
+The map is drawn from the nested list `#skillTree` in `index.html`, so there is nothing else to update. Add a skill with the projects that used it:
 
-## 📁 Structure
-- `index.html` — page structure and content
-- `sushant-portfolio.css` — all styling (design tokens, layout, motion states, grain overlay)
-- `sushant-portfolio.js` — preloader, nav, GSAP choreography, live clock, GitHub signal, contact pipeline
-- `404.html` — branded not-found page
-- `robots.txt`, `sitemap.xml` — SEO
-- Image assets + `CV_Sushant.pdf`
-- `main.tex` — LaTeX source for the resume
+```html
+<li data-in="fpga hvgp crtl burn">RTL design</li>
+```
 
----
-*Designed and built by Sushant Mishra.*
+The keys match the `data-project` values on the filter buttons just above the list. Each top-level branch takes its colour from `data-hue`.
+
+## Stack
+Semantic HTML, vanilla CSS and vanilla JavaScript. No build step and no runtime dependencies. Type is [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans).
+
+## Files
+- `index.html`: structure and content
+- `sushant-portfolio.css`: all styling, with the design tokens at the top
+- `sushant-portfolio.js`: hero figure mount, live GitHub details, contact form
+- `skills-map.js`: draws and filters the skills map
+- `hairline/`: the line-drawn figures and the unmodified Hairline `kernel.js`. The page uses `wafer.js`; `fabric.js` and `bitstream.js` are kept but not loaded.
+- `404.html`, `robots.txt`, `sitemap.xml`
+- `CV_Sushant.pdf`, with its LaTeX source in `main.tex`
+
+Run it locally with `python -m http.server 8123`.
