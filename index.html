@@ -60,6 +60,16 @@
     <a href="CV_Sushant.pdf" download="Sushant_Mishra_CV.pdf">R&eacute;sum&eacute;</a>
 </header>
 
+<!-- Wide screens only: the section on screen is the step in the trace. -->
+<nav class="tracker" aria-label="Sections">
+    <a href="#home">Top</a>
+    <a href="#about">About</a>
+    <a href="#projects">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+</nav>
+
 <main id="main">
 
     <section id="home" class="wrap hero">
@@ -78,6 +88,15 @@
             <p>I work where circuits meet machine learning, and I care about the timing budgets that decide whether an idea holds up on real silicon. Right now I&rsquo;m building a RISC-V vector core to settle one design question by measurement. The first version didn&rsquo;t beat the baseline, and I published that too.</p>
             <p>With Sampoorn Nagpal I run <a href="https://noslacklabs.com" target="_blank" rel="noopener">NoSlack Labs</a>, a two-person lab for FPGAs, embedded hardware and robotics. We have one rule: nothing counts as working until we&rsquo;ve measured it.</p>
         </div>
+        <!-- Wide screens only. Everything here is also said elsewhere on the page. -->
+        <aside class="bench" aria-label="At a glance">
+            <dl>
+                <div><dt>On the bench</dt><dd>E-HVGP, a RISC-V vector core</dd></div>
+                <div><dt>Last result</dt><dd>2.2 to 10.0% more cycles than the baseline. Cause isolated.</dd></div>
+                <div><dt>Upstream</dt><dd><span data-nemo>14</span> pull requests merged into NVIDIA NeMo</dd></div>
+                <div><dt>Open to</dt><dd>Internships, and hardware or <span class="nowrap">edge-AI</span> roles</dd></div>
+            </dl>
+        </aside>
     </section>
 
     <section id="projects" class="wrap section">
@@ -388,7 +407,7 @@
                     <summary>
                         <span class="p-title">NVIDIA NeMo labs-OO-Agents</span>
                         <span class="p-line">Upstream fixes to NVIDIA&rsquo;s object-oriented agent framework.</span>
-                        <span class="p-fact"><span id="nemoMetric">14 merged pull requests</span></span>
+                        <span class="p-fact"><span data-nemo>14</span> merged pull requests</span>
                     </summary>
                     <div class="p-body">
                         <div class="p-text">

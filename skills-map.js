@@ -140,7 +140,7 @@
 
         var pad = 12;
         svg.setAttribute('viewBox', [box[0] - pad, box[1] - pad, box[2] - box[0] + 2 * pad, box[3] - box[1] + 2 * pad].map(Math.round).join(' '));
-        svg.style.maxWidth = Math.round(box[2] - box[0] + 2 * pad) + 'px';
+        svg.style.setProperty('--drawn', Math.round(box[2] - box[0] + 2 * pad) + 'px');
         svg.style.marginInline = 'auto';
 
         svg.addEventListener('pointerover', function (e) {
