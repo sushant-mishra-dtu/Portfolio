@@ -1,23 +1,6 @@
 (function () {
     "use strict";
 
-    /* ---------- Hero figure ---------- */
-    // hairline/wafer.js ends with hairline({ name, means, range, tour, mount }).
-    // This mounts it into the matching [data-figure] stage and lets its tour play:
-    // an unseen pointer that sleeps offscreen and gives way to a real one.
-    // Defined synchronously so it exists before the deferred figure module runs.
-    window.hairline = function (figure) {
-        var stage = document.querySelector('[data-figure="' + figure.name + '"]');
-        if (!stage || typeof HL === 'undefined' || stage.hasAttribute('data-hairline')) return;
-        HL.inject(document);
-        stage.setAttribute('data-hairline', figure.name);
-        stage.setAttribute('role', 'img');
-        stage.setAttribute('aria-label', figure.means);
-        var svg = HL.mk('svg', { viewBox: '0 0 400 320', 'aria-hidden': 'true' }, stage);
-        figure.mount({ stage: stage, svg: svg, read: { textContent: '' } }, figure.range[1]);
-        HL.tour(stage, figure.tour || HL.LAP);
-    };
-
     /* ---------- Live GitHub details ---------- */
     // Both are extras: the page reads correctly if GitHub is unreachable or rate-limited.
     (function github() {
@@ -55,22 +38,48 @@
         }
     })();
 
-    /* ---------- Section tracker (wide screens) ---------- */
+    /* ---------- Header menu ---------- */
+    (function header() {
+        var menu = document.getElementById('siteMenu');
+        if (menu && menu.hidePopover) {
+            var close = function () { if (menu.matches(':popover-open')) menu.hidePopover(); };
+            menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+            matchMedia('(min-width: 48em)').addEventListener('change', close);
+        }
+    })();
+
+    /* ---------- Links to a project open it ---------- */
+    (function openLinked() {
+        function open() {
+            var row = location.hash.indexOf('#p-') === 0 && document.getElementById(location.hash.slice(1));
+            if (!row) return;
+            for (var d = row; d; d = d.parentElement.closest('details')) d.open = true;
+            row.scrollIntoView();
+        }
+        addEventListener('hashchange', open);
+        document.addEventListener('click', function (e) {      // the same link twice doesn't change the hash
+            var a = e.target.closest('a[href^="#p-"]');
+            if (a && a.hash === location.hash) open();
+        });
+        open();
+    })();
+
+    /* ---------- Section on screen ---------- */
     // Marks the last section to have passed the top third of the window, or the last one at the
-    // page's end. (Chromium can do the marking in CSS with :target-current, but aria-current and
-    // the other browsers need a script anyway, so there is just this one.)
+    // page's end, in the header and in the wide-screen tracker. (Chromium can do the marking in CSS
+    // with :target-current, but aria-current and the other browsers need a script anyway.)
     (function tracker() {
-        var links = Array.prototype.slice.call(document.querySelectorAll('.tracker a'));
-        if (!links.length) return;
-        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        var links = Array.prototype.slice.call(document.querySelectorAll('.tracker a, .site-menu a[href^="#"]'));
+        var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+        if (!links.length || !sections.length) return;
         var queued = false;
 
         function track() {
             queued = false;
-            var end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2, at = 0;
-            sections.forEach(function (s, i) { if (end || s.getBoundingClientRect().top <= innerHeight / 3) at = i; });
-            links.forEach(function (a, i) {
-                if (i === at) a.setAttribute('aria-current', 'true');
+            var end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2, at = sections[0];
+            sections.forEach(function (s) { if (end || s.getBoundingClientRect().top <= innerHeight / 3) at = s; });
+            links.forEach(function (a) {
+                if (a.hash === '#' + at.id) a.setAttribute('aria-current', 'true');
                 else a.removeAttribute('aria-current');
             });
         }
@@ -80,8 +89,8 @@
         track();
     })();
 
-    /* ---------- Drawing beside the project list (wide screens) ---------- */
-    // Shows the project being pointed at, focused or opened. It copies the drawing inside
+    /* ---------- Picture beside the project list (wide screens) ---------- */
+    // Shows the project being pointed at, focused or opened. It copies the picture inside
     // the row, so assistive tech is only given the one in the row.
     (function preview() {
         var section = document.getElementById('projects');
@@ -93,8 +102,8 @@
         panel.setAttribute('aria-hidden', 'true');
         section.appendChild(panel);
 
-        function part(cls, text) {
-            var e = document.createElement('div');
+        function part(tag, cls, text) {
+            var e = document.createElement(tag);
             e.className = cls;
             if (text) e.textContent = text;
             return e;
@@ -112,19 +121,25 @@
             shown = row;
             row.classList.add('shown');
 
-            var figure = part('preview-figure'), drawing = row.querySelector('.p-figure > *');
-            if (drawing) {
-                var copy = drawing.cloneNode(true), title = copy.querySelector('title');
-                if (title) title.remove();              // its id is already on the page
-                copy.removeAttribute('role');
-                copy.removeAttribute('aria-labelledby');
-                if (copy.alt) copy.alt = '';
+            var figure = part('div', 'preview-figure'), picture = row.querySelector('.p-figure img');
+            if (picture) {
+                var copy = picture.cloneNode();
+                copy.alt = '';
                 figure.appendChild(copy);
             } else {
-                figure.appendChild(part('lead', said(row, '.p-line')));
+                figure.appendChild(part('div', 'preview-line', said(row, '.p-line')));
             }
-            panel.replaceChildren(part('preview-title', said(row, '.p-title')), figure, part('stack', said(row, '.stack') || said(row, '.p-fact')));
+            panel.replaceChildren(figure, part('div', 'preview-title', said(row, '.p-title')), part('figcaption', '', said(row, 'figcaption') || said(row, '.p-fact')));
         }
+
+        // The rest of the pictures are fetched once the pointer reaches the list, so they're ready to swap in.
+        section.addEventListener('pointerenter', function () {
+            if (!panel.offsetParent) return;
+            rows.forEach(function (row) {
+                var picture = row.querySelector('.p-figure img');
+                if (picture) new Image().src = picture.src;
+            });
+        }, { once: true });
 
         function rowOf(e) { return e.target.closest('.project'); }
         section.addEventListener('pointerover', function (e) {

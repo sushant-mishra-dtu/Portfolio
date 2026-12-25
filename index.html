@@ -41,7 +41,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131412'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23e7e8e4' stroke-width='2'/%3E%3Cpath d='M13 9V4M19 9V4M13 28v-5M19 28v-5M9 13H4M9 19H4M28 13h-5M28 19h-5' stroke='%23e7e8e4' stroke-width='2'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..700&amp;family=Chivo+Mono:wght@400..500&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="sushant-portfolio.css">
     <!-- hCaptcha for spam protection (Web3Forms) -->
     <script src="https://web3forms.com/client/script.js" async defer></script>
@@ -50,42 +50,59 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="wrap site-header">
-    <nav aria-label="Primary">
-        <a href="#projects">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-    </nav>
-    <a href="CV_Sushant.pdf" download="Sushant_Mishra_CV.pdf">R&eacute;sum&eacute;</a>
+<header class="site-header">
+    <div class="wrap">
+        <a class="wordmark" href="#home">Sushant Mishra</a>
+        <nav aria-label="Primary">
+            <button type="button" class="menu-button" popovertarget="siteMenu">Menu</button>
+            <ul class="site-menu" id="siteMenu" popover>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="CV_Sushant.pdf" download="Sushant_Mishra_CV.pdf">R&eacute;sum&eacute;</a></li>
+                <li><a class="pill" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
-<!-- Wide screens only: the section on screen is the step in the trace. -->
-<nav class="tracker" aria-label="Sections">
-    <a href="#home">Top</a>
-    <a href="#about">About</a>
-    <a href="#projects">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-</nav>
 
 <main id="main">
+    <div class="tracked">
+    <!-- Wide screens only: marks the section on screen, from the left margin. -->
+    <nav class="tracker" aria-label="Sections">
+        <ul>
+            <li><a href="#home">Top</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <section id="home" class="wrap hero">
-        <div class="hero-text">
-            <h1>Sushant Mishra</h1>
-            <p class="lead">I build hardware accelerators and edge-AI systems: RTL pipelines on FPGAs, and models small enough to run on a microcontroller.</p>
-            <p>Electrical engineering at Delhi Technological University, class of 2029. Open to internships and hardware or edge-AI roles.</p>
+    <section id="home" class="hero">
+        <!-- Each picture opens its project. --share is its part of the width, --at the part of the picture to keep. -->
+        <ul class="hero-strip" aria-label="Selected projects">
+            <li style="--share: 2.5; --at: 50% 100%"><a href="#p-burnwatch"><img src="images/burnwatch.webp" width="1280" height="800" alt=""><span>BurnWatch</span></a></li>
+            <li style="--share: 5.2; --at: 0 0"><a href="#p-noprep"><img src="images/noprep.webp" width="1280" height="800" alt="" fetchpriority="high"><span>NoPrep</span></a></li>
+            <li style="--share: 4; --at: 50% 50%"><a href="#p-pcb"><img src="images/pcb.webp" width="1280" height="800" alt=""><span>PCB automation</span></a></li>
+            <li style="--share: 2.7; --at: 45% 50%"><a href="#p-navdisha"><img src="images/navdisha.webp" width="1280" height="800" alt=""><span>NAVDISHA</span></a></li>
+        </ul>
+        <div class="hero-text wrap">
+            <h1>I&rsquo;m Sushant Mishra. I build hardware accelerators and <span class="nowrap">edge-AI</span> systems.</h1>
+            <div>
+                <p>RTL pipelines on FPGAs, and models small enough to run on a microcontroller. I study electrical engineering at Delhi Technological University, class of 2029.</p>
+                <p class="actions"><a class="button" href="#projects">See the work</a><a href="CV_Sushant.pdf" download="Sushant_Mishra_CV.pdf">Download r&eacute;sum&eacute;</a></p>
+                <p class="note">Open to internships and hardware or edge-AI roles.</p>
+            </div>
         </div>
-        <!-- Drawn by hairline/wafer.js. The die under the pointer lifts. -->
-        <div class="hero-figure" data-figure="wafer"></div>
     </section>
 
-    <section id="about" class="wrap section">
-        <h2>About</h2>
+    <section id="about" class="wrap section split">
+        <h2>I work where circuits meet machine learning.</h2>
         <div class="prose">
-            <p>I work where circuits meet machine learning, and I care about the timing budgets that decide whether an idea holds up on real silicon. Right now I&rsquo;m building a RISC-V vector core to settle one design question by measurement. The first version didn&rsquo;t beat the baseline, and I published that too.</p>
+            <p>I care about the timing budgets that decide whether an idea holds up on real silicon. Right now I&rsquo;m building a RISC-V vector core to settle one design question by measurement. The first version didn&rsquo;t beat the baseline, and I published that too.</p>
             <p>With Sampoorn Nagpal I run <a href="https://noslacklabs.com" target="_blank" rel="noopener">NoSlack Labs</a>, a two-person lab for FPGAs, embedded hardware and robotics. We have one rule: nothing counts as working until we&rsquo;ve measured it.</p>
         </div>
         <!-- Wide screens only. Everything here is also said elsewhere on the page. -->
@@ -100,709 +117,365 @@
     </section>
 
     <section id="projects" class="wrap section">
-        <h2>Work</h2>
+        <h2>My work, from silicon to the browser</h2>
         <div class="projects">
-                <details class="project">
-                    <summary>
-                        <span class="p-title">FPGA edge accelerator</span>
-                        <span class="p-line">Anomaly detection in custom RTL, fed by an ESP32-S3 over UART.</span>
-                        <span class="p-fact">57 &micro;s per frame, simulated</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>A threshold detector, an FSM classifier and a pattern matcher, written in VHDL for the PYNQ-Z2, with no cloud in the loop. In simulation a frame takes 57.17 &micro;s end to end, 87 times under the 5 ms target. The FPGA needs three clock cycles of that. The rest is UART.</p>
-                            <p>Built for SemiXthon 2026.</p>
-                            <p class="stack">VHDL, GHDL, PYNQ-Z2, Zynq-7020, ESP32-S3, C, ESP-IDF</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/FPGA-Accelerated-Edge-Intelligence-System" target="_blank" rel="noopener">Source<span class="vh"> for FPGA edge accelerator</span></a></p>
+            <div class="group">
+                <h3>Live now</h3>
+                <div class="rows">
+                    <details class="project" id="p-noprep" open>
+                        <summary>
+                            <span class="p-title">NoPrep</span>
+                            <span class="p-line">Interview practice for engineers, where real tools grade your answer inside the browser.</span>
+                            <span class="p-fact">NoSlack Labs, live beta</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Most practice sites stop at software. NoPrep has 2,333 questions across 32 jobs, from RTL and physical design to GPU kernels, security and smart contracts. A Verilog answer is compiled, simulated against hidden tests, then synthesised.</p>
+                                <p>The compilers and simulators run as WebAssembly in the visitor&rsquo;s own tab. No code is uploaded, and there is no grading server to pay for or wait on.</p>
+                                <p class="stack">TypeScript, React, WebAssembly, Icarus Verilog, Yosys, ngspice, OpenSTA, Cloudflare Workers</p>
+                                <p class="links"><a href="https://prep.noslacklabs.com" target="_blank" rel="noopener">Open NoPrep</a><a href="https://github.com/noslacklabs/engine-recipe" target="_blank" rel="noopener">Engine builds<span class="vh"> for NoPrep</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/noprep.webp" width="1280" height="800" alt="A NoPrep question about a synchronous FIFO: the problem on the left, a Verilog answer on the right, and a green Accepted result below it" loading="lazy" decoding="async">
+                                <figcaption>A FIFO question answered in Verilog. All 92 hidden checks pass and the design synthesises, in the browser tab.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-fpga">
-                                <title id="svgt-fpga">Schematic: a sensor feeds the ESP32-S3, which samples and packs frames and sends them over UART to the PYNQ-Z2. There a threshold detector with an FSM classifier runs beside a pattern matcher, and the classification returns over UART to Bluetooth, Wi-Fi and an LED</title>
-                                <rect class="s-blk" x="24" y="70" width="104" height="48" rx="3"></rect>
-                                <text class="s-sub" x="76" y="99" text-anchor="middle">MPU-6050</text>
-                                <path class="s-wire" d="M128 94 H164"></path><path class="s-arrow" d="M164 89 l10 5 -10 5 z"></path>
-                                <rect class="s-panel" x="160" y="24" width="176" height="324" rx="4"></rect>
-                                <text class="s-lbl" x="174" y="50">ESP32-S3</text>
-                                <rect class="s-blk" x="174" y="70" width="148" height="48" rx="3"></rect>
-                                <text class="s-sub" x="248" y="99" text-anchor="middle">ADC 12-bit, 1 kHz</text>
-                                <path class="s-wire" d="M248 118 V132"></path><path class="s-arrow" d="M243 132 l5 10 5 -10 z"></path>
-                                <rect class="s-blk" x="174" y="142" width="148" height="44" rx="3"></rect>
-                                <text class="s-sub" x="248" y="169" text-anchor="middle">FRAME PACKER</text>
-                                <rect class="s-blk" x="174" y="220" width="148" height="40" rx="3"></rect>
-                                <text class="s-sub" x="248" y="245" text-anchor="middle">BLE / WI-FI</text>
-                                <rect class="s-blk" x="174" y="280" width="148" height="40" rx="3"></rect>
-                                <text class="s-sub" x="248" y="305" text-anchor="middle">LED</text>
-                                <rect class="s-panel" x="384" y="24" width="232" height="324" rx="4"></rect>
-                                <text class="s-lbl s-cop" x="398" y="50">PYNQ-Z2 / ZYNQ-7020</text>
-                                <rect class="s-blk" x="398" y="70" width="204" height="40" rx="3"></rect>
-                                <text class="s-sub" x="500" y="95" text-anchor="middle">UART RX PARSER</text>
-                                <path class="s-wire s-cop-stroke" d="M322 164 H360 V90 H388"></path><path class="s-arrow" d="M388 85 l10 5 -10 5 z"></path>
-                                <path class="s-wire" d="M446 110 V126"></path><path class="s-arrow" d="M441 126 l5 10 5 -10 z"></path>
-                                <path class="s-wire" d="M554 110 V126"></path><path class="s-arrow" d="M549 126 l5 10 5 -10 z"></path>
-                                <rect class="s-blk-hi" x="398" y="136" width="96" height="40" rx="3"></rect>
-                                <text class="s-sub s-cop" x="446" y="161" text-anchor="middle">THRESHOLD</text>
-                                <path class="s-wire" d="M446 176 V186"></path><path class="s-arrow" d="M441 186 l5 10 5 -10 z"></path>
-                                <rect class="s-blk-hi" x="398" y="196" width="96" height="40" rx="3"></rect>
-                                <text class="s-sub s-cop" x="446" y="221" text-anchor="middle">FSM</text>
-                                <rect class="s-blk-hi" x="506" y="136" width="96" height="100" rx="3"></rect>
-                                <text class="s-sub s-cop" x="554" y="183" text-anchor="middle">PATTERN</text>
-                                <text class="s-sub s-cop" x="554" y="201" text-anchor="middle">MATCHER</text>
-                                <path class="s-wire" d="M446 236 V252"></path><path class="s-arrow" d="M441 252 l5 10 5 -10 z"></path>
-                                <path class="s-wire" d="M554 236 V252"></path><path class="s-arrow" d="M549 252 l5 10 5 -10 z"></path>
-                                <rect class="s-blk" x="398" y="262" width="204" height="40" rx="3"></rect>
-                                <text class="s-sub" x="500" y="287" text-anchor="middle">UART TX BUILDER</text>
-                                <path class="s-wire" d="M398 282 H360 V240 H332"></path><path class="s-arrow" d="M332 235 l-10 5 10 5 z"></path>
-                                <path class="s-wire" d="M360 282 V300 H332"></path><path class="s-arrow" d="M332 295 l-10 5 10 5 z"></path>
-                                <text class="s-lbl" x="24" y="380">UART AT 921600 BAUD, BOTH WAYS</text>
-                                <text class="s-lbl s-cop" x="616" y="380" text-anchor="end">57.17 &micro;s PER FRAME, SIMULATED</text>
-                            </svg>
+                    </details>
+                </div>
+            </div>
+            <div class="group">
+                <h3>Chips and boards</h3>
+                <div class="rows">
+                    <details class="project" id="p-fpga">
+                        <summary>
+                            <span class="p-title">FPGA edge accelerator</span>
+                            <span class="p-line">A neural network written in VHDL that classifies vibration signals, fed by an ESP32-S3.</span>
+                            <span class="p-fact">1.76 &micro;s per decision, simulated</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Feature extraction, an INT8 network and a filter that waits for a pattern to hold, all in VHDL for the PYNQ-Z2, with no cloud in the loop. One decision takes 220 clock cycles, 1.76 &micro;s at 125 MHz. The serial link around it takes 577 &micro;s there and back.</p>
+                                <p>In simulation the hardware matches the Python reference bit for bit, and it gets 97.8% of 3,200 generated test windows right. Built for SemiXthon 2026.</p>
+                                <p class="stack">VHDL, GHDL, PYNQ-Z2, Zynq-7020, ESP32-S3, C, ESP-IDF</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/FPGA-Accelerated-Edge-Intelligence-System" target="_blank" rel="noopener">Source<span class="vh"> for FPGA edge accelerator</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/fpga.webp" width="1280" height="800" alt="Waveform of one decision: feature extraction runs, then the neural network, and the result is ready 1.76 microseconds after the last sample" loading="lazy" decoding="async">
+                                <figcaption>One decision, traced from the project&rsquo;s own simulation.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">E-HVGP vector core</span>
-                        <span class="p-line">A RISC-V vector core that chooses register-bank placement per group, at rename.</span>
-                        <span class="p-fact">Negative result, cause isolated</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>The placement engine picks a bank topology from EMUL, LMUL and SEW. Two builds differ in exactly one module and must produce byte-identical architectural state, so any change in cycles comes from the idea and nothing else.</p>
-                            <p>In v1 it cost cycles instead of saving them: 2.2 to 10.0% more. I published that result and the reason for it.</p>
-                            <p class="stack">Verilog-2001, RVV 1.0, Xcelium, Vivado</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/e-hvgp" target="_blank" rel="noopener">Source<span class="vh"> for E-HVGP vector core</span></a></p>
+                    </details>
+                    <details class="project" id="p-e-hvgp">
+                        <summary>
+                            <span class="p-title">E-HVGP vector core</span>
+                            <span class="p-line">A RISC-V vector core that chooses register-bank placement per group, at rename.</span>
+                            <span class="p-fact">Negative result, cause isolated</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>The placement engine picks a bank topology from EMUL, LMUL and SEW. Two builds differ in exactly one module and must produce byte-identical architectural state, so any change in cycles comes from the idea and nothing else.</p>
+                                <p>In v1 it cost cycles instead of saving them: 2.2 to 10.0% more. I published that result and the reason for it.</p>
+                                <p class="stack">Verilog-2001, RVV 1.0, Xcelium, Vivado</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/e-hvgp" target="_blank" rel="noopener">Source<span class="vh"> for E-HVGP vector core</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/e-hvgp.webp" width="1280" height="800" alt="Two maps of 32 vector registers across four banks. With fixed interleaving most groups start in bank 0; with E-HVGP the starting banks are spread out" loading="lazy" decoding="async">
+                                <figcaption>Where the registers land after the stress test. Fewer bank conflicts, but more cycles.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-hvgp">
-                                <title id="svgt-hvgp">Schematic: the rename stage feeds a placement engine that assigns vector register groups across four VRF banks, compared side by side against the baseline scheme</title>
-                                <rect class="s-blk" x="24" y="24" width="170" height="52" rx="3"></rect>
-                                <text class="s-txt" x="36" y="48">RENAME</text>
-                                <text class="s-sub" x="36" y="66">EMUL &middot; LMUL &middot; SEW</text>
-                                <path class="s-wire" d="M194 50 H228"></path><path class="s-arrow" d="M228 45 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="242" y="24" width="176" height="52" rx="3"></rect>
-                                <text class="s-txt s-cop" x="254" y="48">PLACEMENT ENG</text>
-                                <text class="s-sub" x="254" y="66">base + stride</text>
-                                <path class="s-wire" d="M418 50 H452"></path><path class="s-arrow" d="M452 45 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="466" y="24" width="150" height="52" rx="3"></rect>
-                                <text class="s-txt" x="478" y="48">4 VRF BANKS</text>
-                                <text class="s-sub" x="478" y="66">identical state</text>
-
-                                <rect class="s-panel" x="24" y="104" width="284" height="250" rx="4"></rect>
-                                <text class="s-lbl" x="38" y="132">BASELINE // B</text>
-                                <text class="s-lbl" x="70" y="158" text-anchor="middle">b0</text><text class="s-lbl" x="132" y="158" text-anchor="middle">b1</text><text class="s-lbl" x="194" y="158" text-anchor="middle">b2</text><text class="s-lbl" x="256" y="158" text-anchor="middle">b3</text>
-                                <rect class="s-cell-on" x="44" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell-on" x="106" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell" x="168" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell" x="230" y="168" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell-on" x="44" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell-on" x="106" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell" x="168" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell" x="230" y="212" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell-on" x="44" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell-on" x="106" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell" x="168" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell" x="230" y="256" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell-on" x="44" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell-on" x="106" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell" x="168" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell" x="230" y="300" width="52" height="34" rx="2"></rect>
-
-                                <rect class="s-panel" x="332" y="104" width="284" height="250" rx="4"></rect>
-                                <text class="s-lbl s-cop" x="346" y="132">E-HVGP // E</text>
-                                <text class="s-lbl" x="378" y="158" text-anchor="middle">b0</text><text class="s-lbl" x="440" y="158" text-anchor="middle">b1</text><text class="s-lbl" x="502" y="158" text-anchor="middle">b2</text><text class="s-lbl" x="564" y="158" text-anchor="middle">b3</text>
-                                <rect class="s-cell" x="352" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="414" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell" x="476" y="168" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="538" y="168" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell" x="352" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="414" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell" x="476" y="212" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="538" y="212" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell" x="352" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="414" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell" x="476" y="256" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="538" y="256" width="52" height="34" rx="2"></rect>
-                                <rect class="s-cell" x="352" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="414" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell" x="476" y="300" width="52" height="34" rx="2"></rect><rect class="s-cell-cop" x="538" y="300" width="52" height="34" rx="2"></rect>
-
-                                <text class="s-lbl" x="24" y="380">EVERY GROUP, SAME BANKS</text>
-                                <text class="s-lbl s-cop" x="616" y="380" text-anchor="end">&Delta; CYCLES +2.2 &hellip; +10.0%</text>
-                            </svg>
+                    </details>
+                    <details class="project" id="p-tapeout">
+                        <summary>
+                            <span class="p-title">Tapeout automation</span>
+                            <span class="p-line">Takes a digital chip from RTL to layout, then checks the result itself.</span>
+                            <span class="p-fact">NoSlack Labs, in development</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>One command runs the physical flow, then DRC, LVS, parasitics, timing over three corners, and simulation of the routed netlist. A check needs evidence before it can pass, and one that couldn&rsquo;t run is reported as exactly that.</p>
+                                <p>Two reference designs build cleanly on the open IHP SG13G2 process. It is a development flow, not signoff yet.</p>
+                                <p class="stack">Python, LibreLane, OpenROAD, Yosys, OpenSTA, Icarus Verilog, Docker</p>
+                                <p class="links"><a href="https://github.com/noslacklabs/tapeout-automation" target="_blank" rel="noopener">Source<span class="vh"> for Tapeout automation</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/tapeout.webp" width="1280" height="800" alt="Two heat maps of routed wire across a die, one for each metal layer. The second layer carries more wire" loading="lazy" decoding="async">
+                                <figcaption>Routed wire on the two metal layers of S8, the lab&rsquo;s test CPU.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">Tapeout automation</span>
-                        <span class="p-line">Takes a digital chip from RTL to layout, then checks the result itself.</span>
-                        <span class="p-fact">NoSlack Labs, in development</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>One command runs the physical flow, then DRC, LVS, parasitics, timing over three corners, and simulation of the routed netlist. A check needs evidence before it can pass, and one that couldn&rsquo;t run is reported as exactly that.</p>
-                            <p>Two reference designs build cleanly on the open IHP SG13G2 process. It is a development flow, not signoff yet.</p>
-                            <p class="stack">Python, LibreLane, OpenROAD, Yosys, OpenSTA, Icarus Verilog, Docker</p>
-                            <p class="links"><a href="https://github.com/noslacklabs/tapeout-automation" target="_blank" rel="noopener">Source<span class="vh"> for Tapeout automation</span></a></p>
+                    </details>
+                    <details class="project" id="p-pcb">
+                        <summary>
+                            <span class="p-title">PCB automation</span>
+                            <span class="p-line">Describe a board in Python and get a routed KiCad design that has been checked at every step.</span>
+                            <span class="p-fact">NoSlack Labs, three boards designed</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>A schematic can look right and still have a wrong connection. Here the parts and nets are declared once in code, KiCad exports its own netlist, and the build fails if the two differ on any pin.</p>
+                                <p>One command goes on through layout, routing, the fab files and a fit check against the enclosure. AI agents designed three boards with it, and all three pass every check. None has been manufactured yet.</p>
+                                <p class="stack">Python, KiCad 10, pytest</p>
+                                <p class="links"><a href="https://github.com/noslacklabs/pcb-automation" target="_blank" rel="noopener">Source<span class="vh"> for PCB automation</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/pcb.webp" width="1280" height="800" alt="3D view of a green motor driver board with a pin header, a driver chip, two large capacitors and screw terminals" loading="lazy" decoding="async">
+                                <figcaption>KiCad&rsquo;s 3D view of the motor driver. It hasn&rsquo;t been manufactured.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 320" role="img" aria-labelledby="svgt-tapeout">
-                                <title id="svgt-tapeout">Schematic: RTL and constraints go through a LibreLane build to a layout. DRC, LVS, parasitics, timing and simulation are then checked separately, and the build exits with pass, design failed, or check did not run</title>
-                                <rect class="s-blk" x="24" y="24" width="164" height="56" rx="3"></rect><text class="s-txt" x="36" y="48">RTL + CHIP.TOML</text><text class="s-sub" x="36" y="67">constraints, tests</text>
-                                <path class="s-wire" d="M188 52 H216"></path><path class="s-arrow" d="M216 47 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="226" y="24" width="188" height="56" rx="3"></rect><text class="s-txt" x="238" y="48">PHYSICAL FLOW</text><text class="s-sub" x="238" y="67">LibreLane, IHP SG13G2</text>
-                                <path class="s-wire" d="M414 52 H442"></path><path class="s-arrow" d="M442 47 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="452" y="24" width="164" height="56" rx="3"></rect><text class="s-txt" x="464" y="48">LAYOUT</text><text class="s-sub" x="464" y="67">routed netlist, GDS</text>
-                                <path class="s-wire" d="M534 80 V102"></path><path class="s-arrow" d="M529 102 l5 10 5 -10 z"></path>
-                                <rect class="s-panel" x="24" y="112" width="592" height="92" rx="4"></rect>
-                                <text class="s-lbl" x="38" y="136">CHECKED SEPARATELY, WITH EVIDENCE</text>
-                                <rect class="s-blk-hi" x="38" y="148" width="106" height="42" rx="3"></rect><text class="s-sub s-cop" x="91" y="174" text-anchor="middle">DRC</text>
-                                <rect class="s-blk-hi" x="152" y="148" width="106" height="42" rx="3"></rect><text class="s-sub s-cop" x="205" y="174" text-anchor="middle">LVS</text>
-                                <rect class="s-blk-hi" x="266" y="148" width="106" height="42" rx="3"></rect><text class="s-sub s-cop" x="319" y="174" text-anchor="middle">PARASITICS</text>
-                                <rect class="s-blk-hi" x="380" y="148" width="106" height="42" rx="3"></rect><text class="s-sub s-cop" x="433" y="174" text-anchor="middle">TIMING</text>
-                                <rect class="s-blk-hi" x="494" y="148" width="106" height="42" rx="3"></rect><text class="s-sub s-cop" x="547" y="174" text-anchor="middle">SIMULATION</text>
-                                <path class="s-wire" d="M320 204 V222"></path><path class="s-arrow" d="M315 222 l5 10 5 -10 z"></path>
-                                <rect class="s-blk" x="24" y="232" width="186" height="40" rx="3"></rect><text class="s-sub" x="117" y="257" text-anchor="middle">0 &middot; ALL PASSED</text>
-                                <rect class="s-blk" x="227" y="232" width="186" height="40" rx="3"></rect><text class="s-sub" x="320" y="257" text-anchor="middle">1 &middot; DESIGN FAILED</text>
-                                <rect class="s-blk" x="430" y="232" width="186" height="40" rx="3"></rect><text class="s-sub" x="523" y="257" text-anchor="middle">2 &middot; CHECK DID NOT RUN</text>
-                                <text class="s-lbl" x="24" y="304">THREE TIMING CORNERS</text>
-                                <text class="s-lbl s-cop" x="616" y="304" text-anchor="end">A MISSING CHECK IS NEVER A PASS</text>
-                            </svg>
+                    </details>
+                    <details class="project" id="p-c-rtl">
+                        <summary>
+                            <span class="p-title">C-RTL</span>
+                            <span class="p-line">Prove a hardware skill on a borrowed FPGA, and get a signed certificate for it.</span>
+                            <span class="p-fact">HackShift 2026, team of four</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Clubs lend their idle boards. A student writes Verilog in the browser, a lab node builds it, and a separate examiner tests the circuit and signs the verdict. I built the RTL challenges and testbenches, the lab node agent, the ESP32 examiner firmware and the iCE40 flow.</p>
+                                <p>We don&rsquo;t have a board yet, so lab nodes simulate one from the real bitstream, and every certificate says so.</p>
+                                <p class="stack">Verilog, iCE40, Yosys, nextpnr, ESP32-S3, C++, TypeScript</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/campusconnect-labs" target="_blank" rel="noopener">Source<span class="vh"> for C-RTL</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/c-rtl.webp" width="1280" height="800" alt="C-RTL in the browser: a Verilog UART on the left, and on the right a lab node&rsquo;s log ending in a verified pass" loading="lazy" decoding="async">
+                                <figcaption>A UART exercise passing on a simulated board, with demo accounts.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">PCB automation</span>
-                        <span class="p-line">Describe a board in Python, and KiCad checks every pin of the schematic.</span>
-                        <span class="p-fact">NoSlack Labs, phase 2 of 4</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>A schematic can look right and still have a wrong connection. Here the parts and nets are declared once in code, KiCad exports its own netlist, and the build fails if the two differ on any pin.</p>
-                            <p>The schematic side works end to end on a USB-C board with an STM32. Layout and routing come next.</p>
-                            <p class="stack">Python, KiCad 10, pytest</p>
-                            <p class="links"><a href="https://github.com/noslacklabs/pcb-automation" target="_blank" rel="noopener">Source<span class="vh"> for PCB automation</span></a></p>
+                    </details>
+                    <details class="project" id="p-burnwatch">
+                        <summary>
+                            <span class="p-title">BurnWatch</span>
+                            <span class="p-line">Spots smoke from open burning in video, scored tile by tile in hardware.</span>
+                            <span class="p-fact">Bit-exact in simulation</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Burning waste in the open is banned in Delhi and still common. An integer model in Python and an RTL core split each frame into 3,600 tiles and score them for smoke. Over 80 simulated frames the two agreed on every score.</p>
+                                <p>The tracker runs on recorded clips for now. Getting the core onto the board is the next step.</p>
+                                <p class="stack">SystemVerilog, Verilog, Vitis HLS, Vivado, Python, NumPy, OpenCV</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/Burnwatch" target="_blank" rel="noopener">Source<span class="vh"> for BurnWatch</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/burnwatch.webp" width="1280" height="800" alt="Chip floorplan with thousands of small placed cells filling the lower half of an FPGA" loading="lazy" decoding="async">
+                                <figcaption>The scoring core placed on the FPGA in Vivado.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 270" role="img" aria-labelledby="svgt-pcb">
-                                <title id="svgt-pcb">Schematic: a board declared in Python produces both a KiCad schematic and an expected netlist. KiCad exports its own netlist from the schematic, and a parity gate compares the two pin by pin</title>
-                                <rect class="s-blk" x="24" y="24" width="160" height="60" rx="3"></rect><text class="s-txt" x="36" y="50">DESIGN INTENT</text><text class="s-sub" x="36" y="69">Python</text>
-                                <path class="s-wire" d="M184 54 H230"></path><path class="s-arrow" d="M230 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="240" y="24" width="160" height="60" rx="3"></rect><text class="s-txt" x="252" y="50">SCHEMATIC</text><text class="s-sub" x="252" y="69">written for KiCad</text>
-                                <path class="s-wire" d="M400 54 H446"></path><path class="s-arrow" d="M446 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="456" y="24" width="160" height="60" rx="3"></rect><text class="s-txt" x="468" y="50">KICAD NETLIST</text><text class="s-sub" x="468" y="69">KiCad&rsquo;s own export</text>
-                                <path class="s-wire" d="M104 84 V140"></path><path class="s-arrow" d="M99 140 l5 10 5 -10 z"></path>
-                                <rect class="s-blk" x="24" y="150" width="160" height="60" rx="3"></rect><text class="s-txt" x="36" y="176">EXPECTED</text><text class="s-sub" x="36" y="195">every pin and net</text>
-                                <path class="s-wire s-cop-stroke" d="M184 180 H230"></path><path class="s-arrow" d="M230 175 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="240" y="150" width="160" height="60" rx="3"></rect><text class="s-txt s-cop" x="252" y="176">PARITY GATE</text><text class="s-sub" x="252" y="195">pin by pin</text>
-                                <path class="s-wire s-cop-stroke" d="M536 84 V180 H410"></path><path class="s-arrow" d="M410 175 l-10 5 10 5 z"></path>
-                                <text class="s-lbl" x="24" y="250">EXAMPLE BOARD: 18 PARTS, 17 NETS</text>
-                                <text class="s-lbl s-cop" x="616" y="250" text-anchor="end">ANY MISMATCH FAILS THE BUILD</text>
-                            </svg>
+                    </details>
+                </div>
+            </div>
+            <div class="group">
+                <h3>On a phone</h3>
+                <div class="rows">
+                    <details class="project" id="p-navdisha">
+                        <summary>
+                            <span class="p-title">NAVDISHA</span>
+                            <span class="p-line">Lane-level navigation for cars in tunnels, from a phone&rsquo;s motion sensors alone.</span>
+                            <span class="p-fact">In progress, 846 tests</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>No wheel speed and no CAN bus. One Invariant EKF on SE&#8322;(3) runs continuously, and satellite fixes are only admitted through a &chi;&sup2; gate, so nothing has to switch modes when the signal dies. The first gate measured 11.8&times; drift against a target of 3 to 5&times;, and the root cause is isolated.</p>
+                                <p>I lead the filter core on a six-person Smart India Hackathon 2026 team. Our screening submission cleared. The repository is private to the team.</p>
+                                <p class="stack">Python, NumPy, PyTorch, Kotlin, Jetpack Compose, C++20</p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/navdisha.webp" width="1280" height="800" alt="A phone held in a car showing NAVDISHA navigating, with a banner that reads In tunnel, inertial" loading="lazy" decoding="async">
+                                <figcaption>The app in the car, finding its way without satellites.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">C-RTL</span>
-                        <span class="p-line">Prove a hardware skill on a borrowed FPGA, and get a signed certificate for it.</span>
-                        <span class="p-fact">HackShift 2026, team of four</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Clubs lend their idle boards. A student writes Verilog in the browser, a lab node builds it, and a separate examiner tests the circuit and signs the verdict. I built the RTL challenges and testbenches, the lab node agent, the ESP32 examiner firmware and the iCE40 flow.</p>
-                            <p>We don&rsquo;t have a board yet, so lab nodes simulate one from the real bitstream, and every certificate says so.</p>
-                            <p class="stack">Verilog, iCE40, Yosys, nextpnr, ESP32-S3, C++, TypeScript</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/campusconnect-labs" target="_blank" rel="noopener">Source<span class="vh"> for C-RTL</span></a></p>
+                    </details>
+                    <details class="project" id="p-adas">
+                        <summary>
+                            <span class="p-title">ADAS dashcam</span>
+                            <span class="p-line">Object detection for Indian roads, running entirely on an Android phone.</span>
+                            <span class="p-fact">12&ndash;15 FPS on a Galaxy A55</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Most driver-assistance demos assume tidy, lane-marked roads. This one is tuned for India&rsquo;s unstructured traffic and runs a 3.2 MB quantized model on the phone&rsquo;s own camera feed, with no backend.</p>
+                                <p class="stack">Kotlin, Jetpack Compose, CameraX, TensorFlow Lite, YOLOv8n INT8</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/ADAS" target="_blank" rel="noopener">Source<span class="vh"> for ADAS dashcam</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/adas.webp" width="1280" height="800" alt="Road seen through a windscreen with four cars ahead, each outlined and labelled by the detector" loading="lazy" decoding="async">
+                                <figcaption>The app&rsquo;s model on a frame from my own drive. Number plates are blurred.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 230" role="img" aria-labelledby="svgt-crtl">
-                                <title id="svgt-crtl">Schematic: Verilog written in the browser goes to the platform and on to a lab node, which builds it. An ESP32-S3 examiner tests the circuit and sends a signed verdict back to the platform</title>
-                                <rect class="s-blk" x="24" y="24" width="118" height="60" rx="3"></rect><text class="s-txt" x="36" y="50">BROWSER</text><text class="s-sub" x="36" y="69">Verilog</text>
-                                <path class="s-wire" d="M142 54 H170"></path><path class="s-arrow" d="M170 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="180" y="24" width="122" height="60" rx="3"></rect><text class="s-txt" x="192" y="50">PLATFORM</text><text class="s-sub" x="192" y="69">six checks</text>
-                                <path class="s-wire" d="M302 54 H330"></path><path class="s-arrow" d="M330 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="340" y="24" width="124" height="60" rx="3"></rect><text class="s-txt" x="352" y="50">LAB NODE</text><text class="s-sub" x="352" y="69">Yosys, nextpnr</text>
-                                <path class="s-wire" d="M464 54 H488"></path><path class="s-arrow" d="M488 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="498" y="24" width="118" height="60" rx="3"></rect><text class="s-txt s-cop" x="510" y="50">EXAMINER</text><text class="s-sub" x="510" y="69">ESP32-S3</text>
-                                <path class="s-wire s-cop-stroke" d="M557 84 V140 H241 V94"></path><path class="s-arrow" d="M236 94 l5 -10 5 10 z"></path>
-                                <text class="s-sub s-cop" x="399" y="162" text-anchor="middle">signed verdict</text>
-                                <text class="s-lbl" x="24" y="210">ONLY SIGNED RESULTS COUNT</text>
-                                <text class="s-lbl s-cop" x="616" y="210" text-anchor="end">SIMULATED UNTIL WE HAVE A BOARD</text>
-                            </svg>
+                    </details>
+                </div>
+            </div>
+            <div class="group">
+                <h3>AI systems</h3>
+                <div class="rows">
+                    <details class="project" id="p-nemo">
+                        <summary>
+                            <span class="p-title">NVIDIA NeMo labs-OO-Agents</span>
+                            <span class="p-line">Upstream fixes to NVIDIA&rsquo;s object-oriented agent framework.</span>
+                            <span class="p-fact"><span data-nemo>14</span> merged pull requests</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Closing storage connections when a commit fails, tolerating a malformed MCP token cache, decoding subprocess output safely, and writing trajectory JSON as UTF-8 so it works on Windows. The fixes land with regression tests.</p>
+                                <p class="stack">Python, asyncio, SQLite, MCP, pytest</p>
+                                <p class="links"><a href="https://github.com/NVIDIA-NeMo/labs-OO-Agents/pulls?q=is%3Apr+author%3Asushant-mishra-dtu" target="_blank" rel="noopener">Pull requests<span class="vh"> for NVIDIA NeMo labs-OO-Agents</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/nemo.webp" width="1280" height="800" alt="GitHub list of merged pull requests by sushant-mishra-dtu, each approved and passing its checks" loading="lazy" decoding="async">
+                                <figcaption>Some of the merged pull requests on GitHub.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">BurnWatch</span>
-                        <span class="p-line">Spots smoke from open burning in video, scored tile by tile in hardware.</span>
-                        <span class="p-fact">Bit-exact in simulation</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Burning waste in the open is banned in Delhi and still common. An integer model in Python and an RTL core split each frame into 3,600 tiles and score them for smoke. Over 80 simulated frames the two agreed on every score.</p>
-                            <p>The tracker runs on recorded clips for now. Getting the core onto the board is the next step.</p>
-                            <p class="stack">SystemVerilog, Verilog, Vitis HLS, Vivado, Python, NumPy, OpenCV</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/Burnwatch" target="_blank" rel="noopener">Source<span class="vh"> for BurnWatch</span></a></p>
+                    </details>
+                    <details class="project" id="p-commentator">
+                        <summary>
+                            <span class="p-title">Real-time AI commentator</span>
+                            <span class="p-line">Live sports commentary that you can talk over and interrupt.</span>
+                            <span class="p-fact">7B model on an RX 7700 XT</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Microphone audio in, speech out, both at once. A conversational model and a voice that reads out facts verbatim share one outbound stream, and the server decides who speaks.</p>
+                                <p class="stack">FastAPI, WebSockets, React, Vite, webrtcvad, RAG</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/Real-Time-Conversational-AI-Commentator" target="_blank" rel="noopener">Source<span class="vh"> for Real-time AI commentator</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/commentator.webp" width="1280" height="800" alt="Server log: commentary stops for a spoken question, a statistic is looked up and read out, and commentary resumes" loading="lazy" decoding="async">
+                                <figcaption>The server&rsquo;s log in its test mode: a question cuts in, gets its answer, and commentary resumes.</figcaption>
+                            </figure>
                         </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 330" role="img" aria-labelledby="svgt-burn">
-                                <title id="svgt-burn">Schematic: a 1280 by 720 frame goes through a tile engine that scores 3,600 tiles, and a tracker groups the smoky ones into a suspect region</title>
-                                <rect class="s-blk" x="24" y="24" width="160" height="60" rx="3"></rect><text class="s-txt" x="36" y="50">FRAME</text><text class="s-sub" x="36" y="69">1280 &times; 720 RGB</text>
-                                <path class="s-wire" d="M184 54 H216"></path><path class="s-arrow" d="M216 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="226" y="24" width="188" height="60" rx="3"></rect><text class="s-txt s-cop" x="238" y="50">TILE ENGINE</text><text class="s-sub" x="238" y="69">luma, colour, edges</text>
-                                <path class="s-wire" d="M414 54 H446"></path><path class="s-arrow" d="M446 49 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="456" y="24" width="160" height="60" rx="3"></rect><text class="s-txt" x="468" y="50">TRACKER</text><text class="s-sub" x="468" y="69">flags a suspect area</text>
-                                <path class="s-wire" d="M320 84 V102"></path><path class="s-arrow" d="M315 102 l5 10 5 -10 z"></path>
-                                <rect class="s-panel" x="24" y="112" width="592" height="172" rx="4"></rect>
-                                <rect class="s-cell" x="37" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="321" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="349.4" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="377.8" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="406.2" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="124" width="25" height="21" rx="2"></rect><rect class="s-cell" x="37" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="321" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="349.4" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="377.8" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="406.2" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="149" width="25" height="21" rx="2"></rect><rect class="s-cell" x="37" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="321" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="349.4" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="377.8" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="406.2" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="174" width="25" height="21" rx="2"></rect><rect class="s-cell" x="37" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="321" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="349.4" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="377.8" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="406.2" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="199" width="25" height="21" rx="2"></rect><rect class="s-cell" x="37" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="321" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell-cop" x="349.4" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="377.8" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="406.2" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="224" width="25" height="21" rx="2"></rect><rect class="s-cell" x="37" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="65.4" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="93.8" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="122.2" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="150.6" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="179" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="207.4" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="235.8" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="264.2" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="292.6" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="321" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="349.4" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="377.8" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="406.2" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="434.6" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="463" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="491.4" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="519.8" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="548.2" y="249" width="25" height="21" rx="2"></rect><rect class="s-cell" x="576.6" y="249" width="25" height="21" rx="2"></rect>
-                                <text class="s-lbl" x="24" y="312">3,600 TILE SCORES PER FRAME</text>
-                                <text class="s-lbl s-cop" x="616" y="312" text-anchor="end">288,000 CHECKED, ZERO MISMATCHES</text>
-                            </svg>
+                    </details>
+                    <details class="project" id="p-coworkai">
+                        <summary>
+                            <span class="p-title">CoworkAI</span>
+                            <span class="p-line">Team chat over your own documents, with a separate service for model routing.</span>
+                            <span class="p-fact">Built with Sampoorn Nagpal</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Two services behind one frontend. The core platform handles document-grounded chat, agent-to-agent calls and MCP tools. The configurator routes between models and enforces rate limits and PII guardrails.</p>
+                                <p class="stack">FastAPI, LiteLLM, ChromaDB, React, Vite, MCP</p>
+                                <p class="links"><a href="https://github.com/Sampoornnagpal/coworkAI" target="_blank" rel="noopener">Source<span class="vh"> for CoworkAI</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/coworkai.webp" width="1280" height="800" alt="CoworkAI chat screen with suggested questions and a menu for documents, models, agents and MCP servers" loading="lazy" decoding="async">
+                                <figcaption>The chat workspace, running with sample accounts.</figcaption>
+                            </figure>
                         </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">NAVDISHA</span>
-                        <span class="p-line">Lane-level navigation for cars in tunnels, from a phone&rsquo;s motion sensors alone.</span>
-                        <span class="p-fact">In progress, 846 tests</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>No wheel speed and no CAN bus. One Invariant EKF on SE&#8322;(3) runs continuously, and satellite fixes are only admitted through a &chi;&sup2; gate, so nothing has to switch modes when the signal dies. The first gate measured 11.8&times; drift against a target of 3 to 5&times;, and the root cause is isolated.</p>
-                            <p>I lead the filter core on a six-person Smart India Hackathon 2026 team. Our screening submission cleared. The repository is private to the team.</p>
-                            <p class="stack">Python, NumPy, PyTorch, Kotlin, Jetpack Compose, C++20</p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-sih">
-                                <title id="svgt-sih">Schematic: phone IMU feeds a single Invariant EKF on SE2(3); GNSS enters only through a chi-squared gate; kinematic constraints and a learned speed head bound the drift, and an HMM matches the pose to an offline map</title>
-                                <rect class="s-blk" x="24" y="88" width="120" height="54" rx="3"></rect>
-                                <text class="s-txt" x="36" y="112">IMU</text>
-                                <text class="s-sub" x="36" y="130">10 Hz acc &middot; gyro</text>
-                                <path class="s-wire" d="M144 115 H176"></path><path class="s-arrow" d="M176 110 l10 5 -10 5 z"></path>
-
-                                <rect class="s-blk" x="238" y="20" width="118" height="40" rx="3"></rect>
-                                <text class="s-txt" x="250" y="46">GNSS</text>
-                                <path class="s-wire s-dash" d="M297 60 V70"></path>
-                                <rect class="s-blk" x="262" y="70" width="70" height="20" rx="2"></rect>
-                                <text class="s-lbl s-cop" x="297" y="84" text-anchor="middle">&chi;&sup2; GATE</text>
-                                <path class="s-wire s-dash s-cop-stroke" d="M297 90 V96"></path><path class="s-arrow" d="M292 92 l5 8 5 -8 z"></path>
-
-                                <rect class="s-blk-hi" x="190" y="100" width="214" height="54" rx="3"></rect>
-                                <text class="s-txt s-cop" x="202" y="124">InEKF &middot; SE&#8322;(3)</text>
-                                <text class="s-sub" x="202" y="142">R &middot; v &middot; p &middot; biases</text>
-                                <path class="s-wire" d="M404 127 H436"></path><path class="s-arrow" d="M436 122 l10 5 -10 5 z"></path>
-
-                                <rect class="s-blk" x="450" y="100" width="118" height="54" rx="3"></rect>
-                                <text class="s-txt" x="462" y="124">HMM MAP</text>
-                                <text class="s-sub" x="462" y="142">offline OSM</text>
-                                <path class="s-wire" d="M568 127 H584"></path><path class="s-arrow" d="M584 122 l10 5 -10 5 z"></path>
-                                <text class="s-txt s-cop" x="598" y="132">P</text>
-
-                                <rect class="s-blk" x="190" y="180" width="100" height="40" rx="3"></rect>
-                                <text class="s-sub" x="200" y="198">NHC &middot; ZUPT</text>
-                                <text class="s-lbl" x="200" y="213">anchors</text>
-                                <path class="s-wire" d="M240 180 V162"></path><path class="s-arrow" d="M235 162 l5 -8 5 8 z"></path>
-                                <rect class="s-blk" x="304" y="180" width="100" height="40" rx="3"></rect>
-                                <text class="s-sub" x="314" y="198">TCN SPEED</text>
-                                <text class="s-lbl" x="314" y="213">no &int;&int; acc</text>
-                                <path class="s-wire" d="M354 180 V162"></path><path class="s-arrow" d="M349 162 l5 -8 5 8 z"></path>
-
-                                <rect class="s-panel" x="24" y="240" width="592" height="112" rx="4"></rect>
-                                <rect class="s-cell" x="220" y="241" width="200" height="110"></rect>
-                                <text class="s-lbl" x="320" y="262" text-anchor="middle">GNSS DENIED</text>
-                                <path class="s-wire s-dash s-cop-stroke" d="M40 300 H600"></path>
-                                <text class="s-lbl s-cop" x="600" y="292" text-anchor="end">10% BUDGET</text>
-                                <path class="s-trace" d="M40 338 L220 336 C260 334 300 316 340 288 C372 266 396 256 420 250"></path>
-                                <text class="s-lbl" x="430" y="256">176 m @ 60 s</text>
-                                <path class="s-trace s-trace-hi" d="M40 338 L220 337 C270 336 330 326 420 324 L600 322"></path>
-
-                                <text class="s-lbl" x="24" y="380">NO WHEEL ODOMETRY &middot; NO CAN</text>
-                                <text class="s-lbl s-cop" x="616" y="380" text-anchor="end">GATE 1: 11.8&times; &middot; TARGET 3&ndash;5&times;</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">NVIDIA NeMo labs-OO-Agents</span>
-                        <span class="p-line">Upstream fixes to NVIDIA&rsquo;s object-oriented agent framework.</span>
-                        <span class="p-fact"><span data-nemo>14</span> merged pull requests</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Closing storage connections when a commit fails, tolerating a malformed MCP token cache, decoding subprocess output safely, and writing trajectory JSON as UTF-8 so it works on Windows. The fixes land with regression tests.</p>
-                            <p class="stack">Python, asyncio, SQLite, MCP, pytest</p>
-                            <p class="links"><a href="https://github.com/NVIDIA-NeMo/labs-OO-Agents/pulls?q=is%3Apr+author%3Asushant-mishra-dtu" target="_blank" rel="noopener">Pull requests<span class="vh"> for NVIDIA NeMo labs-OO-Agents</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-nemo">
-                                <title id="svgt-nemo">Schematic: a fork-patch-test-pull-request-CI-review-merge pipeline above a ledger of upstream pull requests to NVIDIA NeMo labs-OO-Agents, all merged</title>
-                                <rect class="s-blk" x="24" y="28" width="84" height="44" rx="3"></rect>
-                                <text class="s-sub" x="66" y="55" text-anchor="middle">FORK</text>
-                                <path class="s-wire" d="M108 50 H124"></path><path class="s-arrow" d="M124 45 l8 5 -8 5 z"></path>
-                                <rect class="s-blk" x="134" y="28" width="118" height="44" rx="3"></rect>
-                                <text class="s-sub" x="193" y="55" text-anchor="middle">PATCH + TEST</text>
-                                <path class="s-wire" d="M252 50 H268"></path><path class="s-arrow" d="M268 45 l8 5 -8 5 z"></path>
-                                <rect class="s-blk-hi" x="278" y="28" width="118" height="44" rx="3"></rect>
-                                <text class="s-sub s-cop" x="337" y="55" text-anchor="middle">UPSTREAM PR</text>
-                                <path class="s-wire" d="M396 50 H412"></path><path class="s-arrow" d="M412 45 l8 5 -8 5 z"></path>
-                                <rect class="s-blk" x="422" y="28" width="56" height="44" rx="3"></rect>
-                                <text class="s-sub" x="450" y="55" text-anchor="middle">CI</text>
-                                <path class="s-wire" d="M478 50 H494"></path><path class="s-arrow" d="M494 45 l8 5 -8 5 z"></path>
-                                <rect class="s-blk" x="504" y="28" width="112" height="44" rx="3"></rect>
-                                <text class="s-sub" x="560" y="55" text-anchor="middle">MERGE</text>
-
-                                <rect class="s-panel" x="24" y="96" width="592" height="252" rx="4"></rect>
-                                <text class="s-lbl" x="40" y="122">#271</text><text class="s-sub" x="100" y="122">atif &middot; UTF-8 trajectory JSON</text><rect class="s-cell-cop" x="524" y="108" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="122" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="154">#285</text><text class="s-sub" x="100" y="154">runtime &middot; decode monitor output</text><rect class="s-cell-cop" x="524" y="140" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="154" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="186">#286</text><text class="s-sub" x="100" y="186">mcp &middot; token-cache guard</text><rect class="s-cell-cop" x="524" y="172" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="186" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="218">#295</text><text class="s-sub" x="100" y="218">storage &middot; SnapshotVars keys</text><rect class="s-cell-cop" x="524" y="204" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="218" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="250">#296</text><text class="s-sub" x="100" y="250">storage &middot; close on failed commit</text><rect class="s-cell-cop" x="524" y="236" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="250" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="282">#291</text><text class="s-sub" x="100" y="282">runtime &middot; cancellation escape</text><rect class="s-cell-cop" x="524" y="268" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="282" text-anchor="middle">MERGED</text>
-                                <text class="s-lbl" x="40" y="314">#297</text><text class="s-sub" x="100" y="314">memory &middot; per-hop decay</text><rect class="s-cell-cop" x="524" y="300" width="78" height="20" rx="2"></rect><text class="s-lbl s-cop" x="563" y="314" text-anchor="middle">MERGED</text>
-
-                                <text class="s-lbl" x="24" y="380">NVIDIA-NEMO / LABS-OO-AGENTS</text>
-                                <text class="s-lbl s-cop" x="616" y="380" text-anchor="end">EVERY FIX SHIPS WITH A TEST</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">ADAS dashcam</span>
-                        <span class="p-line">Object detection for Indian roads, running entirely on an Android phone.</span>
-                        <span class="p-fact">12&ndash;15 FPS on a Galaxy A55</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Most driver-assistance demos assume tidy, lane-marked roads. This one is tuned for India&rsquo;s unstructured traffic and runs a 3.2 MB quantized model on the phone&rsquo;s own camera feed, with no backend.</p>
-                            <p class="stack">Kotlin, Jetpack Compose, CameraX, TensorFlow Lite, YOLOv8n INT8</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/ADAS" target="_blank" rel="noopener">Source<span class="vh"> for ADAS dashcam</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 250" role="img" aria-labelledby="svgt-adas">
-                                <title id="svgt-adas">Schematic: CameraX frames go into a YOLOv8n INT8 model running in TensorFlow Lite, and the detections are drawn by a Jetpack Compose overlay, all on the phone</title>
-                                <rect class="s-panel" x="24" y="24" width="592" height="174" rx="4"></rect>
-                                <text class="s-lbl" x="40" y="50">ON THE PHONE</text>
-                                <rect class="s-blk" x="40" y="92" width="136" height="60" rx="3"></rect>
-                                <text class="s-txt" x="54" y="118">CAMERAX</text>
-                                <text class="s-sub" x="54" y="138">live frames</text>
-                                <path class="s-wire" d="M176 122 H210"></path><path class="s-arrow" d="M210 117 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="222" y="76" width="188" height="92" rx="3"></rect>
-                                <text class="s-txt s-cop" x="238" y="106">YOLOV8N INT8</text>
-                                <text class="s-sub" x="238" y="128">TensorFlow Lite</text>
-                                <text class="s-sub" x="238" y="148">3.2 MB</text>
-                                <path class="s-wire" d="M410 122 H444"></path><path class="s-arrow" d="M444 117 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="456" y="92" width="144" height="60" rx="3"></rect>
-                                <text class="s-txt" x="470" y="118">OVERLAY</text>
-                                <text class="s-sub" x="470" y="138">Jetpack Compose</text>
-                                <text class="s-lbl" x="24" y="230">NO BACKEND, NO NETWORK</text>
-                                <text class="s-lbl s-cop" x="616" y="230" text-anchor="end">12&ndash;15 FPS ON A GALAXY A55</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">Real-time AI commentator</span>
-                        <span class="p-line">Live sports commentary that you can talk over and interrupt.</span>
-                        <span class="p-fact">7B model on an RX 7700 XT</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Microphone audio in, speech out, both at once. A conversational model and a voice that reads out facts verbatim share one outbound stream, and the server decides who speaks.</p>
-                            <p class="stack">FastAPI, WebSockets, React, Vite, webrtcvad, RAG</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/Real-Time-Conversational-AI-Commentator" target="_blank" rel="noopener">Source<span class="vh"> for Real-time AI commentator</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-comm">
-                                <title id="svgt-comm">Schematic: microphone audio passes through voice activity detection into a server-authoritative state machine, which drives a conversational model and a fact-reading text-to-speech rail, arbitrated by an audio mux into one outbound stream</title>
-                                <rect class="s-blk" x="24" y="36" width="104" height="50" rx="3"></rect>
-                                <text class="s-txt" x="36" y="60">MIC</text>
-                                <text class="s-sub" x="36" y="78">24 kHz</text>
-                                <path class="s-wire" d="M128 61 H152"></path><path class="s-arrow" d="M152 56 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="166" y="36" width="90" height="50" rx="3"></rect>
-                                <text class="s-txt" x="178" y="67">VAD</text>
-                                <path class="s-wire" d="M256 61 H280"></path><path class="s-arrow" d="M280 56 l10 5 -10 5 z"></path>
-                                <rect class="s-blk-hi" x="294" y="36" width="132" height="50" rx="3"></rect>
-                                <text class="s-txt s-cop" x="306" y="60">FSM</text>
-                                <text class="s-sub" x="306" y="78">authoritative</text>
-
-                                <path class="s-wire" d="M426 61 H440"></path><path class="s-arrow" d="M440 56 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="452" y="36" width="164" height="50" rx="3"></rect>
-                                <text class="s-txt" x="464" y="60">RAG ROUTER</text>
-                                <text class="s-sub" x="464" y="78">SQLite stats</text>
-
-                                <path class="s-wire" d="M340 86 C340 120 280 118 280 152"></path><path class="s-arrow" d="M275 152 l5 10 5 -10 z"></path>
-                                <path class="s-wire" d="M534 86 V152"></path><path class="s-arrow" d="M529 152 l5 10 5 -10 z"></path>
-
-                                <rect class="s-blk-hi" x="190" y="158" width="180" height="58" rx="3"></rect>
-                                <text class="s-txt s-cop" x="202" y="184">PERSONAPLEX 7B</text>
-                                <text class="s-sub" x="202" y="202">Q4_K &middot; Vulkan</text>
-                                <rect class="s-blk" x="444" y="158" width="180" height="58" rx="3"></rect>
-                                <text class="s-txt" x="456" y="184">TTS RAIL</text>
-                                <text class="s-sub" x="456" y="202">facts, verbatim</text>
-
-                                <path class="s-wire" d="M280 216 C280 248 316 244 316 268"></path>
-                                <path class="s-wire" d="M534 216 C534 248 396 244 396 268"></path>
-                                <path class="s-arrow" d="M311 268 l5 10 5 -10 z"></path><path class="s-arrow" d="M391 268 l5 10 5 -10 z"></path>
-
-                                <rect class="s-blk" x="228" y="278" width="176" height="52" rx="3"></rect>
-                                <text class="s-txt" x="240" y="302">AUDIOMUX</text>
-                                <text class="s-sub" x="240" y="320">single out queue</text>
-                                <path class="s-wire" d="M316 330 V352"></path><path class="s-arrow" d="M311 352 l5 10 5 -10 z"></path>
-                                <text class="s-lbl s-cop" x="24" y="376">ONE STREAM + FSM STATE</text>
-                                <text class="s-lbl" x="616" y="376" text-anchor="end">BARGE-IN CAPABLE</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">CoworkAI</span>
-                        <span class="p-line">Team chat over your own documents, with a separate service for model routing.</span>
-                        <span class="p-fact">Built with Sampoorn Nagpal</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Two services behind one frontend. The core platform handles document-grounded chat, agent-to-agent calls and MCP tools. The configurator routes between models and enforces rate limits and PII guardrails.</p>
-                            <p class="stack">FastAPI, LiteLLM, ChromaDB, React, Vite, MCP</p>
-                            <p class="links"><a href="https://github.com/Sampoornnagpal/coworkAI" target="_blank" rel="noopener">Source<span class="vh"> for CoworkAI</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-cowork">
-                                <title id="svgt-cowork">Schematic: one React frontend fans out to two microservices, a Core Platform for chat, retrieval, tools and agents, and an LLM Configurator for routing, limits and guardrails, both reaching providers through LiteLLM</title>
-                                <rect class="s-blk" x="24" y="24" width="592" height="46" rx="3"></rect>
-                                <text class="s-txt" x="40" y="48">REACT + VITE</text>
-                                <text class="s-sub" x="600" y="53" text-anchor="end">one frontend</text>
-                                <path class="s-wire" d="M172 70 V94"></path><path class="s-arrow" d="M167 94 l5 8 5 -8 z"></path>
-                                <path class="s-wire" d="M468 70 V94"></path><path class="s-arrow" d="M463 94 l5 8 5 -8 z"></path>
-
-                                <rect class="s-blk-hi" x="24" y="104" width="296" height="188" rx="3"></rect>
-                                <text class="s-txt s-cop" x="40" y="130">CORE PLATFORM</text>
-                                <text class="s-lbl s-cop" x="304" y="130" text-anchor="end">:8000</text>
-                                <text class="s-sub" x="40" y="160">team chat &middot; documents</text>
-                                <text class="s-sub" x="40" y="184">RAG &middot; ChromaDB</text>
-                                <text class="s-sub" x="40" y="208">MCP tools</text>
-                                <text class="s-sub" x="40" y="232">A2A agents</text>
-                                <text class="s-sub" x="40" y="256">JWT &middot; team budgets</text>
-
-                                <rect class="s-blk" x="344" y="104" width="272" height="188" rx="3"></rect>
-                                <text class="s-txt" x="360" y="130">LLM CONFIG</text>
-                                <text class="s-lbl" x="600" y="130" text-anchor="end">:8001</text>
-                                <text class="s-sub" x="360" y="160">model routing</text>
-                                <text class="s-sub" x="360" y="184">fallback chains</text>
-                                <text class="s-sub" x="360" y="208">TPM / RPM limits</text>
-                                <text class="s-sub" x="360" y="232">PII guardrail</text>
-                                <text class="s-sub" x="360" y="256">usage analytics</text>
-
-                                <path class="s-wire" d="M172 292 V318 H248"></path><path class="s-arrow" d="M248 313 l8 5 -8 5 z"></path>
-                                <path class="s-wire" d="M480 292 V318 H392"></path><path class="s-arrow" d="M392 313 l-8 5 8 5 z"></path>
-                                <rect class="s-blk" x="256" y="304" width="128" height="30" rx="3"></rect>
-                                <text class="s-sub" x="320" y="324" text-anchor="middle">LITELLM</text>
-                                <path class="s-wire" d="M320 334 V352"></path><path class="s-arrow" d="M315 352 l5 8 5 -8 z"></path>
-
-                                <text class="s-lbl" x="24" y="380">TWO SERVICES &middot; ONE FRONTEND</text>
-                                <text class="s-lbl s-cop" x="616" y="380" text-anchor="end">PROVIDERS</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="more">
+                    </details>
+                </div>
+            </div>
+            <div class="group">
+                <h3>Smaller builds</h3>
+                <details class="more rows">
                     <summary>6 more projects</summary>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">TinyFish &times; DTU hackathon</span>
-                        <span class="p-line">An AI agent that takes on the web legwork of Indian real estate.</span>
-                        <span class="p-fact">Winner</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>By the time Team FishWreck settled on an idea, two of the four hours were left. I helped shape it, wired up the agent flow and kept the demo stable for the judges. Built with Vaibhav Mittal and Shivansh Goyal.</p>
+                    <details class="project" id="p-tinyfish">
+                        <summary>
+                            <span class="p-title">TinyFish &times; DTU hackathon</span>
+                            <span class="p-line">An AI agent that takes on the web legwork of Indian real estate.</span>
+                            <span class="p-fact">Winner</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>By the time Team FishWreck settled on an idea, two of the four hours were left. I helped shape it, wired up the agent flow and kept the demo stable for the judges. Built with Vaibhav Mittal and Shivansh Goyal.</p>
+                            </div>
                         </div>
-                    </div>
+                    </details>
+                    <details class="project" id="p-tradingagents">
+                        <summary>
+                            <span class="p-title">TradingAgents-Jev</span>
+                            <span class="p-line">A fork of a multi-agent trading framework that checks its own claims.</span>
+                            <span class="p-fact">NoSlack Labs</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Upstream, a team of LLM analysts debates a stock and settles on a rating. My fork scores each news item on its own, ends debates that have stopped adding anything, and checks the final thesis against the analyst reports. A contradicted claim turns the rating into a review instead of a trade.</p>
+                                <p class="stack">Python, multi-agent LLMs, TypeSafe Jev</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/TradingAgents-Jev" target="_blank" rel="noopener">Source<span class="vh"> for TradingAgents-Jev</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/tradingagents.webp" width="1280" height="800" alt="Analyze page with a ticker, a date and a choice of analysts" loading="lazy" decoding="async">
+                                <figcaption>The fork&rsquo;s browser interface, ready for a run.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                    <details class="project" id="p-playground">
+                        <summary>
+                            <span class="p-title">Prediction Playground</span>
+                            <span class="p-line">Upload a CSV, then train, tune and explain a model without writing code.</span>
+                            <span class="p-fact">10 algorithms</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Preprocessing is fitted on the training split only, so nothing leaks. Optuna does the tuning and SHAP the explaining, and the same pipeline is available to agents as MCP tools.</p>
+                                <p class="stack">Streamlit, scikit-learn, XGBoost, Optuna, SHAP, MCP</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/Prediction-Playground" target="_blank" rel="noopener">Source<span class="vh"> for Prediction Playground</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/playground.webp" width="1280" height="800" alt="Model results: four score tiles, a confusion matrix and a chart of which features mattered most" loading="lazy" decoding="async">
+                                <figcaption>A random forest trained on the bundled iris sample.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                    <details class="project" id="p-tracker">
+                        <summary>
+                            <span class="p-title">Hardware AI roadmap tracker</span>
+                            <span class="p-line">A 12-week plan where next week stays locked until this one is proven.</span>
+                            <span class="p-fact">Live</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Closing a week takes a proof-of-work link and real bench numbers: power, area and timing slack. The API enforces the same lock as the interface.</p>
+                                <p class="stack">React, TypeScript, Tailwind, FastAPI, PostgreSQL</p>
+                                <p class="links"><a href="https://progress-tracker-rho-umber.vercel.app" target="_blank" rel="noopener">Open the app<span class="vh"> for Hardware AI roadmap tracker</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/tracker.webp" width="1280" height="800" alt="Roadmap tracker with week 1 open for proof and benchmarks, and every later week locked" loading="lazy" decoding="async">
+                                <figcaption>A fresh copy: week 1 is open and the rest are locked.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                    <details class="project" id="p-media-check">
+                        <summary>
+                            <span class="p-title">Media authenticity check</span>
+                            <span class="p-line">Four kinds of evidence, fused into one report that can say &ldquo;we can&rsquo;t tell&rdquo;.</span>
+                            <span class="p-fact">Planning phase</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>Learned artifacts, digital forensics, C2PA provenance and content matching each contribute a calibrated score, and no single signal can veto the others. The architecture is settled and implementation is under way.</p>
+                                <p class="stack">Python, Platt calibration, C2PA, error-level analysis</p>
+                                <p class="links"><a href="https://github.com/sushant-mishra-dtu/Deepfake-Detector" target="_blank" rel="noopener">Source<span class="vh"> for Media authenticity check</span></a></p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/media-check.webp" width="1280" height="800" alt="Interface design for a verification report with a verdict, a heat map and a breakdown of signals" loading="lazy" decoding="async">
+                                <figcaption>A design for the report screen, with sample figures.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
+                    <details class="project" id="p-am-hacks">
+                        <summary>
+                            <span class="p-title">AM Hacks 2.0</span>
+                            <span class="p-line">A full prototype built in 48 hours, after changing direction mid-event.</span>
+                            <span class="p-fact">Top 20 finalist</span>
+                        </summary>
+                        <div class="p-body">
+                            <div class="p-text">
+                                <p>I was the only technical lead on the team, and built the whole web app once we pivoted.</p>
+                            </div>
+                            <figure class="p-figure">
+                                <img src="images/am-hacks.webp" width="1280" height="800" alt="Three teammates presenting the prototype on a laptop to people seated around a table at AM Hacks 2.0" loading="lazy" decoding="async">
+                                <figcaption>Presenting the prototype at AM Hacks 2.0.</figcaption>
+                            </figure>
+                        </div>
+                    </details>
                 </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">TradingAgents-Jev</span>
-                        <span class="p-line">A fork of a multi-agent trading framework that checks its own claims.</span>
-                        <span class="p-fact">NoSlack Labs</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Upstream, a team of LLM analysts debates a stock and settles on a rating. My fork scores each news item on its own, ends debates that have stopped adding anything, and checks the final thesis against the analyst reports. A contradicted claim turns the rating into a review instead of a trade.</p>
-                            <p class="stack">Python, multi-agent LLMs, TypeSafe Jev</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/TradingAgents-Jev" target="_blank" rel="noopener">Source<span class="vh"> for TradingAgents-Jev</span></a></p>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">Prediction Playground</span>
-                        <span class="p-line">Upload a CSV, then train, tune and explain a model without writing code.</span>
-                        <span class="p-fact">10 algorithms</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Preprocessing is fitted on the training split only, so nothing leaks. Optuna does the tuning and SHAP the explaining, and the same pipeline is available to agents as MCP tools.</p>
-                            <p class="stack">Streamlit, scikit-learn, XGBoost, Optuna, SHAP, MCP</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/Prediction-Playground" target="_blank" rel="noopener">Source<span class="vh"> for Prediction Playground</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-pp">
-                                <title id="svgt-pp">Schematic: a six-stage tabular machine-learning pipeline from CSV ingest through preprocessing, training, Optuna tuning, SHAP explanation and live prediction, with the same pipeline exposed as MCP tools</title>
-                                <rect class="s-blk" x="32" y="44" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt" x="44" y="70">CSV / XLSX</text>
-                                <text class="s-sub" x="44" y="88">type inference</text>
-                                <path class="s-wire" d="M208 72 H226"></path><path class="s-arrow" d="M226 67 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="232" y="44" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt" x="244" y="70">PREPROCESS</text>
-                                <text class="s-sub" x="244" y="88">train split only</text>
-                                <path class="s-wire" d="M408 72 H426"></path><path class="s-arrow" d="M426 67 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="432" y="44" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt" x="444" y="70">TRAIN</text>
-                                <text class="s-sub" x="444" y="88">10 algorithms</text>
-
-                                <path class="s-wire" d="M520 100 V134 H120 V166"></path><path class="s-arrow" d="M115 166 l5 10 5 -10 z"></path>
-
-                                <rect class="s-blk-hi" x="32" y="176" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt s-cop" x="44" y="202">AUTO-TUNE</text>
-                                <text class="s-sub" x="44" y="220">Optuna TPE &middot; 3-fold</text>
-                                <path class="s-wire" d="M208 204 H226"></path><path class="s-arrow" d="M226 199 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="232" y="176" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt" x="244" y="202">EXPLAIN</text>
-                                <text class="s-sub" x="244" y="220">SHAP &middot; leaderboard</text>
-                                <path class="s-wire" d="M408 204 H426"></path><path class="s-arrow" d="M426 199 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="432" y="176" width="176" height="56" rx="3"></rect>
-                                <text class="s-txt" x="444" y="202">PREDICT</text>
-                                <text class="s-sub" x="444" y="220">single or batch</text>
-
-                                <path class="s-wire s-dash" d="M320 232 V286"></path><path class="s-arrow" d="M315 286 l5 10 5 -10 z"></path>
-                                <rect class="s-panel s-panel-dash" x="32" y="292" width="576" height="56" rx="3"></rect>
-                                <text class="s-txt s-cop" x="48" y="318">MCP SERVER</text>
-                                <text class="s-sub" x="48" y="336">the same pipeline exposed as tools</text>
-                                <text class="s-lbl" x="32" y="378">SCIKIT-LEARN + XGBOOST &middot; LEAKAGE-SAFE CV</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">Hardware AI roadmap tracker</span>
-                        <span class="p-line">A 12-week plan where next week stays locked until this one is proven.</span>
-                        <span class="p-fact">Live</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Closing a week takes a proof-of-work link and real bench numbers: power, area and timing slack. The API enforces the same lock as the interface.</p>
-                            <p class="stack">React, TypeScript, Tailwind, FastAPI, PostgreSQL</p>
-                            <p class="links"><a href="https://progress-tracker-rho-umber.vercel.app" target="_blank" rel="noopener">Open the app<span class="vh"> for Hardware AI roadmap tracker</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-pt">
-                                <title id="svgt-pt">Schematic: a twelve-week roadmap where completed weeks are unlocked, the next week sits behind a proof-of-work gate, and the remaining weeks stay locked in both the interface and the API</title>
-                                <text class="s-lbl" x="24" y="44">12-WEEK ROADMAP &middot; STRICT PROGRESSION</text>
-                                <rect class="s-cell-cop" x="24" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell-cop" x="74" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell-cop" x="124" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell-cop" x="174" y="60" width="40" height="48" rx="2"></rect>
-                                <path class="s-wire s-dash s-cop-stroke" d="M219 52 V116"></path>
-                                <rect class="s-blk-hi" x="224" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="274" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="324" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="374" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="424" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="474" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="524" y="60" width="40" height="48" rx="2"></rect>
-                                <rect class="s-cell" x="574" y="60" width="40" height="48" rx="2"></rect>
-                                <g class="s-lock">
-                                    <path d="M290 80 v-5 a4 4 0 0 1 8 0 v5 M287 80 h14 v11 h-14 z"></path>
-                                    <path d="M340 80 v-5 a4 4 0 0 1 8 0 v5 M337 80 h14 v11 h-14 z"></path>
-                                    <path d="M390 80 v-5 a4 4 0 0 1 8 0 v5 M387 80 h14 v11 h-14 z"></path>
-                                    <path d="M440 80 v-5 a4 4 0 0 1 8 0 v5 M437 80 h14 v11 h-14 z"></path>
-                                    <path d="M490 80 v-5 a4 4 0 0 1 8 0 v5 M487 80 h14 v11 h-14 z"></path>
-                                    <path d="M540 80 v-5 a4 4 0 0 1 8 0 v5 M537 80 h14 v11 h-14 z"></path>
-                                    <path d="M590 80 v-5 a4 4 0 0 1 8 0 v5 M587 80 h14 v11 h-14 z"></path>
-                                </g>
-                                <text class="s-lbl" x="44" y="128" text-anchor="middle">W01</text><text class="s-lbl" x="94" y="128" text-anchor="middle">W02</text><text class="s-lbl" x="144" y="128" text-anchor="middle">W03</text><text class="s-lbl" x="194" y="128" text-anchor="middle">W04</text><text class="s-lbl s-cop" x="244" y="128" text-anchor="middle">W05</text><text class="s-lbl" x="294" y="128" text-anchor="middle">W06</text><text class="s-lbl" x="344" y="128" text-anchor="middle">W07</text><text class="s-lbl" x="394" y="128" text-anchor="middle">W08</text><text class="s-lbl" x="444" y="128" text-anchor="middle">W09</text><text class="s-lbl" x="494" y="128" text-anchor="middle">W10</text><text class="s-lbl" x="544" y="128" text-anchor="middle">W11</text><text class="s-lbl" x="594" y="128" text-anchor="middle">W12</text>
-                                <text class="s-lbl s-cop" x="219" y="158" text-anchor="middle">PROOF-OF-WORK GATE</text>
-
-                                <rect class="s-blk" x="24" y="188" width="184" height="72" rx="3"></rect>
-                                <text class="s-txt" x="40" y="222">POWER</text>
-                                <text class="s-sub" x="40" y="242">mW</text>
-                                <rect class="s-blk" x="228" y="188" width="184" height="72" rx="3"></rect>
-                                <text class="s-txt" x="244" y="222">AREA</text>
-                                <text class="s-sub" x="244" y="242">LUT &middot; DSP</text>
-                                <rect class="s-blk" x="432" y="188" width="184" height="72" rx="3"></rect>
-                                <text class="s-txt" x="448" y="222">TIMING SLACK</text>
-                                <text class="s-sub" x="448" y="242">ns</text>
-
-                                <rect class="s-panel s-panel-dash" x="24" y="286" width="592" height="60" rx="3"></rect>
-                                <text class="s-txt s-cop" x="40" y="312">THE API ENFORCES THE SAME LOCK</text>
-                                <text class="s-sub" x="40" y="332">week N+1 stays locked until week N closes</text>
-                                <text class="s-lbl" x="24" y="378">REACT + TS &middot; FASTAPI &middot; POSTGRESQL &middot; JWT</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">Media authenticity check</span>
-                        <span class="p-line">Four kinds of evidence, fused into one report that can say &ldquo;we can&rsquo;t tell&rdquo;.</span>
-                        <span class="p-fact">Planning phase</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>Learned artifacts, digital forensics, C2PA provenance and content matching each contribute a calibrated score, and no single signal can veto the others. The architecture is settled and implementation is under way.</p>
-                            <p class="stack">Python, Platt calibration, C2PA, error-level analysis</p>
-                            <p class="links"><a href="https://github.com/sushant-mishra-dtu/Deepfake-Detector" target="_blank" rel="noopener">Source<span class="vh"> for Media authenticity check</span></a></p>
-                        </div>
-                        <div class="p-figure">
-                            <svg class="schematic" viewBox="0 0 640 400" role="img" aria-labelledby="svgt-df">
-                                <title id="svgt-df">Schematic: four independent evidence classes fan in to a calibrated fusion stage that emits both a score and an evidence weight, assembled into an evidence report</title>
-                                <rect class="s-blk" x="24" y="32" width="176" height="54" rx="3"></rect>
-                                <text class="s-txt" x="36" y="56">AI / ML MODELS</text>
-                                <text class="s-sub" x="36" y="74">spectral &middot; seams</text>
-                                <rect class="s-blk" x="24" y="100" width="176" height="54" rx="3"></rect>
-                                <text class="s-txt" x="36" y="124">FORENSICS</text>
-                                <text class="s-sub" x="36" y="142">ELA &middot; noise &middot; quant</text>
-                                <rect class="s-blk" x="24" y="168" width="176" height="54" rx="3"></rect>
-                                <text class="s-txt" x="36" y="192">METADATA</text>
-                                <text class="s-sub" x="36" y="210">EXIF &middot; C2PA</text>
-                                <rect class="s-blk" x="24" y="236" width="176" height="54" rx="3"></rect>
-                                <text class="s-txt" x="36" y="260">CONTENT MATCH</text>
-                                <text class="s-sub" x="36" y="278">pHash &middot; reverse</text>
-
-                                <path class="s-wire" d="M200 59 C252 59 252 186 296 186"></path>
-                                <path class="s-wire" d="M200 127 C252 127 252 186 296 186"></path>
-                                <path class="s-wire" d="M200 195 C252 195 252 186 296 186"></path>
-                                <path class="s-wire" d="M200 263 C252 263 252 186 296 186"></path>
-                                <path class="s-arrow" d="M296 181 l10 5 -10 5 z"></path>
-
-                                <rect class="s-blk-hi" x="310" y="142" width="140" height="88" rx="3"></rect>
-                                <text class="s-txt s-cop" x="380" y="172" text-anchor="middle">CALIBRATED</text>
-                                <text class="s-txt s-cop" x="380" y="197" text-anchor="middle">FUSION</text>
-                                <text class="s-sub" x="380" y="219" text-anchor="middle">Platt-scaled</text>
-
-                                <path class="s-wire" d="M450 186 H462"></path><path class="s-arrow" d="M462 181 l10 5 -10 5 z"></path>
-                                <rect class="s-blk" x="470" y="118" width="146" height="46" rx="3"></rect>
-                                <text class="s-sub" x="484" y="147">SCORE + CI</text>
-                                <rect class="s-blk" x="470" y="176" width="146" height="46" rx="3"></rect>
-                                <text class="s-sub" x="543" y="205" text-anchor="middle">EVIDENCE WEIGHT</text>
-                                <path class="s-wire" d="M543 222 V250"></path><path class="s-arrow" d="M538 250 l5 10 5 -10 z"></path>
-                                <rect class="s-blk" x="470" y="264" width="146" height="46" rx="3"></rect>
-                                <text class="s-sub s-cop" x="543" y="293" text-anchor="middle">EVIDENCE REPORT</text>
-
-                                <text class="s-lbl" x="24" y="342">NO SINGLE SIGNAL CAN VETO THE OTHERS</text>
-                                <text class="s-lbl s-cop" x="24" y="366">THE REPORT MUST CARRY ITS COUNTER-EVIDENCE</text>
-                            </svg>
-                        </div>
-                    </div>
-                </details>
-                <details class="project">
-                    <summary>
-                        <span class="p-title">AM Hacks 2.0</span>
-                        <span class="p-line">A full prototype built in 48 hours, after changing direction mid-event.</span>
-                        <span class="p-fact">Top 20 finalist</span>
-                    </summary>
-                    <div class="p-body">
-                        <div class="p-text">
-                            <p>I was the only technical lead on the team, and built the whole web app once we pivoted.</p>
-                        </div>
-                        <div class="p-figure">
-                            <img src="AM-hacks-portfolio.jpg" width="1211" height="681" alt="Three teammates presenting the prototype on a laptop to people seated around a table at AM Hacks 2.0" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </details>
-                </details>
+            </div>
         </div>
     </section>
 
     <section id="skills" class="wrap section skills">
-        <h2>Skills</h2>
+        <h2>What I use, and where I used it</h2>
         <div class="skills-head">
             <div class="filters" role="group" aria-label="Show the skills used in a project">
+                    <button type="button" data-project="noprep" aria-pressed="false">NoPrep</button>
                     <button type="button" data-project="fpga" aria-pressed="false">FPGA accelerator</button>
                     <button type="button" data-project="hvgp" aria-pressed="false">E-HVGP</button>
                     <button type="button" data-project="tapeout" aria-pressed="false">Tapeout automation</button>
@@ -826,10 +499,10 @@
         <ul class="skill-tree" id="skillTree" data-root="Sushant">
                 <li class="branch" data-hue="silicon"><span>Silicon</span>
                     <ul>
-                        <li><span>HDL</span><ul><li data-in="fpga">VHDL</li><li data-in="hvgp crtl burn">Verilog</li><li data-in="burn">SystemVerilog</li></ul></li>
+                        <li><span>HDL</span><ul><li data-in="fpga">VHDL</li><li data-in="noprep hvgp crtl burn">Verilog</li><li data-in="burn">SystemVerilog</li></ul></li>
                         <li><span>FPGA</span><ul><li data-in="fpga">PYNQ-Z2</li><li data-in="fpga burn">Zynq-7020</li><li data-in="crtl">iCE40</li></ul></li>
                         <li><span>Tools</span><ul><li data-in="hvgp burn">Vivado</li><li data-in="burn">Vitis HLS</li><li data-in="hvgp">Xcelium</li><li data-in="fpga">GHDL</li></ul></li>
-                        <li><span>RTL to GDS</span><ul><li data-in="tapeout">LibreLane</li><li data-in="tapeout">OpenROAD</li><li data-in="tapeout crtl">Yosys</li><li data-in="tapeout">DRC and LVS</li><li data-in="tapeout">Static timing</li></ul></li>
+                        <li><span>RTL to GDS</span><ul><li data-in="tapeout">LibreLane</li><li data-in="tapeout">OpenROAD</li><li data-in="noprep tapeout crtl">Yosys</li><li data-in="tapeout">DRC and LVS</li><li data-in="noprep tapeout">Static timing</li></ul></li>
                         <li><span>Architecture</span><ul><li data-in="hvgp">RISC-V</li><li data-in="hvgp">RVV 1.0</li><li data-in="hvgp">Register banking</li></ul></li>
                         <li data-in="fpga hvgp crtl burn">RTL design</li>
                         <li data-in="fpga hvgp crtl burn">Digital logic</li>
@@ -864,9 +537,9 @@
                 </li>
                 <li class="branch" data-hue="software"><span>Software</span>
                     <ul>
-                        <li><span>Languages</span><ul><li data-in="tapeout pcb burn nav nemo voice cowork predict tracker">Python</li><li data-in="nav crtl">C++</li><li data-in="nav adas">Kotlin</li><li data-in="crtl tracker">TypeScript</li></ul></li>
+                        <li><span>Languages</span><ul><li data-in="tapeout pcb burn nav nemo voice cowork predict tracker">Python</li><li data-in="nav crtl">C++</li><li data-in="nav adas">Kotlin</li><li data-in="noprep crtl tracker">TypeScript</li></ul></li>
                         <li><span>Backend</span><ul><li data-in="voice cowork tracker">FastAPI</li><li data-in="voice crtl">WebSockets</li><li data-in="tracker">PostgreSQL</li><li data-in="nemo voice">SQLite</li><li data-in="cowork tracker">JWT</li></ul></li>
-                        <li><span>Frontend</span><ul><li data-in="voice cowork tracker">React</li><li data-in="voice cowork">Vite</li><li data-in="tracker">Tailwind</li><li data-in="predict">Streamlit</li></ul></li>
+                        <li><span>Frontend</span><ul><li data-in="noprep voice cowork tracker">React</li><li data-in="noprep voice cowork">Vite</li><li data-in="noprep">WebAssembly</li><li data-in="tracker">Tailwind</li><li data-in="predict">Streamlit</li></ul></li>
                         <li><span>Android</span><ul><li data-in="nav adas">Jetpack Compose</li><li data-in="adas">CameraX</li></ul></li>
                         <li data-in="tapeout crtl">Docker</li>
                         <li data-in="nemo pcb burn">pytest</li>
@@ -875,8 +548,8 @@
         </ul>
     </section>
 
-    <section id="experience" class="wrap section">
-        <h2>Experience</h2>
+    <section id="experience" class="wrap section split">
+        <h2>Where I&rsquo;ve worked and studied</h2>
         <ul class="timeline">
             <li>
                 <span class="when">Since Nov 2026</span>
@@ -916,11 +589,13 @@
         </ul>
     </section>
 
-    <section id="contact" class="wrap section">
-        <h2>Contact</h2>
+    </div>
+
+    <section id="contact" class="band">
+        <div class="wrap">
         <div class="contact">
             <div>
-                <p class="lead">Email is the fastest way to reach me.</p>
+                <h2>Email is the fastest way to reach me.</h2>
                 <ul class="contact-links">
                     <li><a href="mailto:sushant.arh@gmail.com">sushant.arh@gmail.com</a></li>
                     <li><a href="https://github.com/sushant-mishra-dtu" target="_blank" rel="noopener">GitHub</a></li>
@@ -958,17 +633,18 @@
                 </div>
             </form>
         </div>
+        </div>
     </section>
 </main>
 
-<footer class="wrap site-footer">
-    <span>&copy; 2026 Sushant Mishra. Ghaziabad, India.</span>
-    <a href="#home">Back to top</a>
+<footer class="site-footer">
+    <div class="wrap">
+        <span>&copy; 2026 Sushant Mishra. Ghaziabad, India.</span>
+        <a href="#home">Back to top</a>
+    </div>
 </footer>
 
-<script src="hairline/kernel.js"></script>
 <script src="sushant-portfolio.js"></script>
 <script src="skills-map.js"></script>
-<script type="module" src="hairline/wafer.js"></script>
 </body>
 </html>
