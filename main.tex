@@ -102,7 +102,7 @@
           {\textbf{FPGA-Accelerated Edge Intelligence System} $|$ \emph{PYNQ-Z2 (Zynq-7020), ESP32-S3, VHDL, C, UART}}{SemiXthon 2026}
           \begin{itemize}[leftmargin=0.15in, label={\small$\bullet$}]
             \resumeItem{Engineered a Tiny Edge AI Accelerator capable of real-time anomaly detection and pattern recognition at the edge with zero cloud dependency.}
-            \resumeItem{Designed a custom RTL processing pipeline (Threshold Detector, FSM Classifier, Pattern Matcher) that achieved a verified per-frame latency of 57.17 $\mu$s, operating 87x faster than the required 5ms target.}
+            \resumeItem{Designed a VHDL pipeline (feature extraction, INT8 neural network, temporal filter) that matches its Python model bit for bit in simulation and takes 220 clock cycles, or 1.76 $\mu$s, per decision at 125 MHz.}
             \resumeItem{Established a high-speed (921600 baud) UART communication pipeline between the ESP32 sensor host and the FPGA processing core.}
           \end{itemize}
       \vspace{-2pt}
